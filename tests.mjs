@@ -1,5 +1,6 @@
 import {search} from "./search.mjs";
 
+// TODO: could also do the assert, etc - whole test case
 function testCase(name, func, ids) {
     const filteredIds = func().map(item => item.id).toSorted();
     console.log(name);
