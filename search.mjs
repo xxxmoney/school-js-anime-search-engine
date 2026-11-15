@@ -7,7 +7,8 @@ const FIELDS = ["title", "episodes", "score", "status", "genres", "year"];
  * @returns {Object} - Objekt s novým pole vyhovujících - viz struktura níž
  */
 export function search(list, query = {}) {
-    // TODO: validation of query
+    // TODO: validation of query - maybe self-made schema validation?
+    // TODO: prolly mode defined js-doc?
 
     const filtered = list.filter(item => satisfiesQueryFilter(item, query));
 
@@ -83,11 +84,13 @@ function satisfiesQueryFilterArray(values, filter) {
         if (type === "and") {
             console.debug(`Using array AND filter`);
 
+            // TODO: prolly support substring match
             return filters.every(value => valuesFormatted.includes(value));
         }
         else if (type === "or") {
             console.debug(`Using array OR filter`);
 
+            // TODO: prolly support substring match
             return filters.some(value => valuesFormatted.includes(value));
         }
     }
