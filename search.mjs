@@ -59,10 +59,19 @@ function satisfiesQueryFilter(item, query) {
     return true;
 }
 function satisfiesQueryFilterField(item, field, query) {
-    const filter = query.filter[field];
-    const isFieldArray = Array.isArray(item[field]);
+    console.debug(`Filtering field '${field}' with filter: '${JSON.stringify(query.filter)}'`);
 
-    console.debug(`Filtering field '${field}' with filter: '${JSON.stringify(filter)}'`);
+    if (!Array.isArray(item[field])) {
+        return satisfiesQueryFilterFieldValue(item, field, query);
+    }
+
+    return satisfiesQueryFilterArray(item, field, query) &&
+        item[field].some(value => satisfiesQueryFilterFieldValue({ ...item, [field]: value }, field, query));
+}
+function satisfiesQueryFilterFieldValue(item, field, query) {
+    const filter = query.filter[field];
+
+    console.debug(`Item value is single value`);
 
     if (typeof filter === "string") {
         console.debug(`Using string filter`);
@@ -84,23 +93,33 @@ function satisfiesQueryFilterField(item, field, query) {
 
         return (!filter.min || item[field] >= filter.min) && (!filter.max || item[field] <= filter.max);
     }
-    else if (typeof filter === "object" && filter.type && filter.values) {
+
+    return true;
+}
+function satisfiesQueryFilterArray(item, field, query) {
+    const filter = query.filter[field];
+
+    console.debug(`Item value is array`);
+
+    if (typeof filter === "object" && filter.type && filter.values) {
         console.debug(`Using object string filter`);
 
         const type = filter.type.toLowerCase().trim();
+        const values = filter.values.map(value => value.toLowerCase().trim());
+        const fieldValues = item[field].map(value => value.toLowerCase().trim());
         if (type === "and") {
             console.debug(`Using array AND filter`);
 
-            return filter.values.every(value => item[field].toLowerCase().trim() === value.toLowerCase().trim());
+            return values.every(value => fieldValues.includes(value));
         }
         else if (type === "or") {
             console.debug(`Using array OR filter`);
 
-            return filter.values.some(value => item[field].toLowerCase().trim() === value.toLowerCase().trim());
+            return values.some(value => fieldValues.includes(value));
         }
     }
 
-    return true; // TODO: should be default true?
+    return true;
 }
 
 
