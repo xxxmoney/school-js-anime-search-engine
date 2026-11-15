@@ -60,7 +60,7 @@ function satisfiesQueryFilterFieldValue(value, filter) {
     else if (Array.isArray(filter)) {
         console.debug(`Using array filter`);
 
-        return filter.some(item => item.toLowerCase().trim() === value.toLowerCase().trim());
+        return filter.some(item => value.toLowerCase().trim().includes(item.toLowerCase().trim()));
     }
     else if (typeof filter === "object" && (filter.min || filter.max)) {
         console.debug(`Using object number filter`);
