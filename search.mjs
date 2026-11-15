@@ -16,6 +16,7 @@ export function search(list, query = {}) {
 
     return filtered;
 }
+
 function satisfiesQueryFilter(item, query) {
     console.debug(`Checking item: ${JSON.stringify(item)} against query: ${JSON.stringify(query)}`);
 
@@ -30,6 +31,7 @@ function satisfiesQueryFilter(item, query) {
 
     return true;
 }
+
 function satisfiesQueryFilterField(item, field, query) {
     console.debug(`Filtering field '${field}' with filter: '${JSON.stringify(query.filter)}'`);
 
@@ -40,6 +42,7 @@ function satisfiesQueryFilterField(item, field, query) {
     return satisfiesQueryFilterArray(item, field, query) &&
         item[field].some(value => satisfiesQueryFilterFieldValue({ ...item, [field]: value }, field, query));
 }
+
 function satisfiesQueryFilterFieldValue(item, field, query) {
     const filter = query.filter[field];
 
@@ -50,7 +53,7 @@ function satisfiesQueryFilterFieldValue(item, field, query) {
 
         return item[field].toLowerCase().includes(filter.toLowerCase());
     }
-    else if (typeof filter === "number" && !isFieldArray) {
+    else if (typeof filter === "number") {
         console.debug(`Using number filter`);
 
         return item[field] === filter;
@@ -68,6 +71,7 @@ function satisfiesQueryFilterFieldValue(item, field, query) {
 
     return true;
 }
+
 function satisfiesQueryFilterArray(item, field, query) {
     const filter = query.filter[field];
 
