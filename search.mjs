@@ -33,65 +33,62 @@ function satisfiesQueryFilter(item, query) {
 }
 
 function satisfiesQueryFilterField(item, field, query) {
-    console.debug(`Filtering field '${field}' with filter: '${JSON.stringify(query.filter)}'`);
+    const filter = query.filter[field];
+    console.debug(`Filtering field '${field}' with filter: '${JSON.stringify(filter)}'`);
 
     if (!Array.isArray(item[field])) {
-        return satisfiesQueryFilterFieldValue(item, field, query);
+        return satisfiesQueryFilterFieldValue(item[field], filter);
     }
 
-    return satisfiesQueryFilterArray(item, field, query) &&
-        item[field].some(value => satisfiesQueryFilterFieldValue({ ...item, [field]: value }, field, query));
+    return satisfiesQueryFilterArray(item[field], filter) &&
+        item[field].some(value => satisfiesQueryFilterFieldValue(value, filter));
 }
 
-function satisfiesQueryFilterFieldValue(item, field, query) {
-    const filter = query.filter[field];
-
+function satisfiesQueryFilterFieldValue(value, filter) {
     console.debug(`Item value is single value`);
 
     if (typeof filter === "string") {
         console.debug(`Using string filter`);
 
-        return item[field].toLowerCase().includes(filter.toLowerCase());
+        return value.toLowerCase().includes(filter.toLowerCase());
     }
     else if (typeof filter === "number") {
         console.debug(`Using number filter`);
 
-        return item[field] === filter;
+        return value === filter;
     }
     else if (Array.isArray(filter)) {
         console.debug(`Using array filter`);
 
-        return filter.some(value => item[field].toLowerCase().trim() === value.toLowerCase().trim());
+        return filter.some(item => item.toLowerCase().trim() === value.toLowerCase().trim());
     }
     else if (typeof filter === "object" && (filter.min || filter.max)) {
         console.debug(`Using object number filter`);
 
-        return (!filter.min || item[field] >= filter.min) && (!filter.max || item[field] <= filter.max);
+        return (!filter.min || value >= filter.min) && (!filter.max || value <= filter.max);
     }
 
     return true;
 }
 
-function satisfiesQueryFilterArray(item, field, query) {
-    const filter = query.filter[field];
-
+function satisfiesQueryFilterArray(values, filter) {
     console.debug(`Item value is array`);
 
     if (typeof filter === "object" && filter.type && filter.values) {
         console.debug(`Using object string filter`);
 
         const type = filter.type.toLowerCase().trim();
-        const values = filter.values.map(value => value.toLowerCase().trim());
-        const fieldValues = item[field].map(value => value.toLowerCase().trim());
+        const filters = filter.values.map(value => value.toLowerCase().trim());
+        const valuesFormatted = values.map(value => value.toLowerCase().trim());
         if (type === "and") {
             console.debug(`Using array AND filter`);
 
-            return values.every(value => fieldValues.includes(value));
+            return filters.every(value => valuesFormatted.includes(value));
         }
         else if (type === "or") {
             console.debug(`Using array OR filter`);
 
-            return values.some(value => fieldValues.includes(value));
+            return filters.some(value => valuesFormatted.includes(value));
         }
     }
 
