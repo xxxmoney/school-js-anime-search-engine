@@ -1,7 +1,7 @@
 import {search} from "./search.mjs";
 
 function testCase(name, func, ids) {
-    const filteredIds = func().map(item => item.id).sort();
+    const filteredIds = func().map(item => item.id).toSorted();
     console.log(name);
     console.log("Expected: ", ids);
     console.log("Actual: ", filteredIds);
