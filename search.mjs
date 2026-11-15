@@ -2,34 +2,6 @@
 const FIELDS = ["title", "episodes", "score", "status", "genres", "year"];
 
 /**
- * @param {Array} rawList - Původní "špinavá" data ze serveru
- * @returns {Array} - Očištěná data (ať se s nimi dá dobře pracovat)
- */
-export function sanitize(rawList) {
-    // TODO: validation rawList?
-
-    return rawList
-        .map(item => ({
-            id: Number.parseInt(item.id, 10) || null,
-            title: item.title.trim(),
-            episodes: Number.parseInt(item.episodes, 10) || null,
-            score: Number.parseFloat(item.score) || null,
-            status: item.status.toLowerCase(),
-            genres: Array.isArray(item.genres) ? item.genres : null,
-            year: Number.parseInt(item.year, 10) || null
-        }))
-        .filter(item =>
-            item.id &&
-            item.title &&
-            item.episodes &&
-            item.score &&
-            item.status &&
-            item.genres &&
-            item.title !== "Corrupted Entry"
-        );
-}
-
-/**
  * @param {Array} list - Data
  * @param {Object} query - Query objekt pro filtraci
  * @returns {Object} - Objekt s novým pole vyhovujících - viz struktura níž
@@ -120,17 +92,5 @@ function satisfiesQueryFilterArray(item, field, query) {
     }
 
     return true;
-}
-
-
-/**
- * @param {Array} list - Data
- * @param {Object} query - Query objekt pro filtraci
- * @returns {Object} - Statistiky - minimálně 5 různých vlastností - nechám
- strukturu na vás
- */
-function summarize(list, query = {}) {
-
-    // TODO
 }
 
