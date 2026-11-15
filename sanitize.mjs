@@ -12,7 +12,7 @@ export function sanitize(rawList) {
             title: item.title.trim(),
             episodes: Number.parseInt(item.episodes, 10) || null,
             score: Number.parseFloat(item.score) || null,
-            status: item.status.toLowerCase(),
+            status: item.status.toLowerCase().trim(),
             genres: Array.isArray(item.genres) ? item.genres : null,
             year: Number.parseInt(item.year, 10) || null
         }))
