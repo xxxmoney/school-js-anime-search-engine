@@ -1,4 +1,4 @@
-import {testCase} from "./util.mjs";
+import {testCase} from "./utils.mjs";
 import {validateQuery} from "../validation.mjs";
 
 export function testValidateQueryFilter() {

@@ -5,9 +5,7 @@ import {validateQuery} from "./validation.mjs";
 import {ValidationError} from "./errors.mjs";
 
 const FIELD_NAMES = ["id", "title", "episodes", "score", "status", "genres", "year"];
-/**
- * @type {Map<string, Array.<Data>>}
- */
+/** @type {Map<string, Array.<Data>>} */
 const cacheListByQuery = new Map();
 
 /**
@@ -63,16 +61,18 @@ export function filterList(list, query = {}) {
         .filter(item => satisfiesFilterItem(item, query.filter ?? {}));
 
     if (query.sort?.by && query.sort?.order) {
+        const order = query.sort.order.toLowerCase();
+
         filtered = filtered.toSorted((a, b) => {
             if (a[query.sort.by] === b[query.sort.by]) {
                 return 0; // No order change
             }
 
             const sorting = a[query.sort.by] < b[query.sort.by];
-            if (query.sort.order === "asc") {
+            if (order === "asc") {
                 return sorting ? -1 : 1;
             }
-            else if (query.sort.order === "desc") {
+            else if (order === "desc") {
                 return sorting ? 1 : -1;
             }
 
