@@ -1,3 +1,4 @@
+import {substring} from "./helpers.mjs";
 
 const FIELDS = ["title", "episodes", "score", "status", "genres", "year"];
 
@@ -41,7 +42,7 @@ function satisfiesQueryFilterField(item, field, query) {
         return satisfiesQueryFilterFieldValue(item[field], filter);
     }
 
-    return satisfiesQueryFilterArray(item[field], filter) &&
+    return satisfiesQueryFilterFieldArray(item[field], filter) &&
         item[field].some(value => satisfiesQueryFilterFieldValue(value, filter));
 }
 
@@ -51,7 +52,7 @@ function satisfiesQueryFilterFieldValue(value, filter) {
     if (typeof filter === "string") {
         console.debug(`Using string filter`);
 
-        return value.toLowerCase().includes(filter.toLowerCase());
+        return substring(value, filter);
     }
     else if (typeof filter === "number") {
         console.debug(`Using number filter`);
@@ -61,7 +62,7 @@ function satisfiesQueryFilterFieldValue(value, filter) {
     else if (Array.isArray(filter)) {
         console.debug(`Using array filter`);
 
-        return filter.some(item => value.toLowerCase().trim().includes(item.toLowerCase().trim()));
+        return filter.some(item => substring(value, item));
     }
     else if (typeof filter === "object" && (filter.min || filter.max)) {
         console.debug(`Using object number filter`);
@@ -72,7 +73,7 @@ function satisfiesQueryFilterFieldValue(value, filter) {
     return true;
 }
 
-function satisfiesQueryFilterArray(values, filter) {
+function satisfiesQueryFilterFieldArray(values, filter) {
     console.debug(`Item value is array`);
 
     if (typeof filter === "object" && filter.type && filter.values) {
@@ -84,14 +85,12 @@ function satisfiesQueryFilterArray(values, filter) {
         if (type === "and") {
             console.debug(`Using array AND filter`);
 
-            // TODO: prolly support substring match
-            return filters.every(value => valuesFormatted.includes(value));
+            return filters.every(value => valuesFormatted.some(formatted => substring(formatted, value)));
         }
         else if (type === "or") {
             console.debug(`Using array OR filter`);
-
-            // TODO: prolly support substring match
-            return filters.some(value => valuesFormatted.includes(value));
+            
+            return filters.some(value => valuesFormatted.some(formatted => substring(formatted, value)));
         }
     }
 

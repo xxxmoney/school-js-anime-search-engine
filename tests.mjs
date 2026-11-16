@@ -24,10 +24,12 @@ function testSearch() {
         { id: 31, title: "Solo Leveling", episodes: 12, score: 8.28, status: "completed", genres: ["Action", "Fantasy"], year: 2024 },
     ];
 
-    console.assert(testCase("Title", () => search(list, { filter: { title: "s" } }), [24, 25, 27, 28, 30, 31]));
+    console.assert(testCase("Title substring", () => search(list, { filter: { title: "s" } }), [24, 25, 27, 28, 30, 31]));
     console.assert(testCase("Title specific", () => search(list, { filter: { title: "spirited away" } }), [24]));
     console.assert(testCase("Score specific", () => search(list, { filter: { score: 8.93 } }), [27]));
+    console.assert(testCase("Score min", () => search(list, { filter: { score: { min: 8.9 } } }), [27, 30]));
     console.assert(testCase("Genres array",() => search(list, { filter: { genres: ["action", "fantasy"] } }), [25, 28, 30, 31]));
+    console.assert(testCase("Genres substring",() => search(list, { filter: { genres: "sci" } }), [28]));
     console.assert(testCase("Episodes min max",() => search(list, { filter: { episodes: { min: 12, max: 30 } } }), [29, 30, 31]));
     console.assert(testCase("Genres AND",() => search(list, { filter: { genres: { type: "AND", values: ["action", "fantasy"] } } }), [25, 31]));
     console.assert(testCase("Genres OR",() => search(list, { filter: { genres: { type: "OR", values: ["action", "fantasy"] } } }), [25, 28, 30, 31]));
