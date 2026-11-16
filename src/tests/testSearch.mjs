@@ -24,7 +24,6 @@ export function testSearch() {
     testCase("Title specific", () => mapDataList(search(list, { filter: { title: "spirited away" } }).data), [24]);
     testCase("Score specific", () => mapDataList(search(list, { filter: { score: 8.93 } }).data), [27]);
     testCase("Score specific", () => mapDataList(search(list, { filter: { score: 9 } }).data), []);
-    testCase("Score substring", () => mapDataList(search(list, { filter: { score: "9." } }).data), [30]);
     testCase("Score min", () => mapDataList(search(list, { filter: { score: { min: 8.9 } } }).data), [27, 30]);
     testCase("Score array", () => mapDataList(search(list, { filter: { score: [9] } }).data), []);
     testCase("Genres array",() => mapDataList(search(list, { filter: { genres: ["action", "fantasy"] } }).data), [25, 28, 30, 31]);

@@ -18,7 +18,7 @@ const cacheListByQuery = new Map();
  * @returns {Result} - Output object
  */
 export function search(list, query = {}) {
-    const validations = validateQuery(list);
+    const validations = validateQuery(query);
     if (validations.length > 0) {
         throw new ValidationError(...validations);
     }

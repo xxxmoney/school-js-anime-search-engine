@@ -50,7 +50,7 @@ function validateFilter(filter) {
         validations.push("status");
     }
     if (!isNone(filter.genres) && !validateString(filter.genres)) {
-        validations.push("status");
+        validations.push("genres");
     }
     if (!isNone(filter.year) && !validateString(filter.year)) {
         validations.push("year");
