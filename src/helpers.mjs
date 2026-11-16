@@ -1,4 +1,4 @@
 
-export function substring(value, term) {
-    return value.toLowerCase().trim().includes(term.toLowerCase().trim());
+export function isSubstring(value, term) {
+    return value?.toString().toLowerCase().trim().includes(term?.toString().toLowerCase().trim());
 }

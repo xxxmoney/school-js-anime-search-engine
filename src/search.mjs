@@ -1,4 +1,4 @@
-import {substring} from "./helpers.mjs";
+import {isSubstring} from "./helpers.mjs";
 
 const FIELDS = ["title", "episodes", "score", "status", "genres", "year"];
 
@@ -52,7 +52,7 @@ function satisfiesQueryFilterFieldValue(value, filter) {
     if (typeof filter === "string") {
         console.debug(`Using string filter`);
 
-        return substring(value, filter);
+        return isSubstring(value, filter);
     }
     else if (typeof filter === "number") {
         console.debug(`Using number filter`);
@@ -62,7 +62,7 @@ function satisfiesQueryFilterFieldValue(value, filter) {
     else if (Array.isArray(filter)) {
         console.debug(`Using array filter`);
 
-        return filter.some(item => substring(value, item));
+        return filter.some(item => isSubstring(value, item));
     }
     else if (typeof filter === "object" && (filter.min || filter.max)) {
         console.debug(`Using object number filter`);
@@ -85,12 +85,12 @@ function satisfiesQueryFilterFieldArray(values, filter) {
         if (type === "and") {
             console.debug(`Using array AND filter`);
 
-            return filters.every(value => valuesFormatted.some(formatted => substring(formatted, value)));
+            return filters.every(value => valuesFormatted.some(formatted => isSubstring(formatted, value)));
         }
         else if (type === "or") {
             console.debug(`Using array OR filter`);
-            
-            return filters.some(value => valuesFormatted.some(formatted => substring(formatted, value)));
+
+            return filters.some(value => valuesFormatted.some(formatted => isSubstring(formatted, value)));
         }
     }
 
