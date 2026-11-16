@@ -6,4 +6,4 @@
 - See the assignment [pdf](./assignment.pdf)
 
 ## Getting started
-- Tests: `node src/tests.mjs`
+- Tests: `node src/testSearch.mjs`

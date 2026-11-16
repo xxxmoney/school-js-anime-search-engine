@@ -1,0 +1,127 @@
+import {Query, FilterByField, Sort, Listing, Validation, FilterRangeNumber, FilterComplexNumber, FilterComplexString} from "./types.mjs";
+import {isDefinedString, isNone, isNumber} from "./helpers.mjs";
+
+/**
+ *
+ * @param {Query} query
+ * @returns {Array<Validation>}
+ */
+export function validateQuery(query) {
+    /** @type {Array<Validation>} */
+    const validations = [];
+
+    const filter = validateFilter(query.filter);
+    if (filter.length > 0) {
+        validations.push({ identifier: "filter", validations: filter });
+    }
+    const sort = validateSort(query.sort);
+    if (sort.length > 0) {
+        validations.push({ identifier: "sort", validations: sort });
+    }
+    const listing = validateListing(query.listing);
+    if (listing.length > 0) {
+        validations.push({ identifier: "listing", validations: listing });
+    }
+
+    return validations;
+}
+
+/**
+ *
+ * @param {FilterByField} filter
+ * @returns {Array<Validation>}
+ */
+function validateFilter(filter) {
+    const validations = [];
+
+    if (!isNone(filter.id) && !validateNumber(filter.id)) {
+        validations.push("id");
+    }
+    if (!isNone(filter.title) && !validateString(filter.title)) {
+        validations.push("title");
+    }
+    if (!isNone(filter.episodes) && !validateNumber(filter.episodes)) {
+        validations.push("episodes");
+    }
+    if (!isNone(filter.score) && !validateNumber(filter.score)) {
+        validations.push("score");
+    }
+    if (!isNone(filter.status) && !validateString(filter.status)) {
+        validations.push("status");
+    }
+    if (!isNone(filter.genres) && !validateString(filter.genres)) {
+        validations.push("status");
+    }
+    if (!isNone(filter.year) && !validateString(filter.year)) {
+        validations.push("year");
+    }
+
+    return validations;
+}
+
+/**
+ *
+ * @param {*} fieldFilter
+ * @return {boolean}
+ */
+function validateNumber(fieldFilter) {
+    return fieldFilter === typeof "number" ||
+        (Array.isArray(fieldFilter) && fieldFilter.every(value => validateNumber(value))) ||
+        validateFilterRangeNumber(fieldFilter) || validateFilterComplexNumber(fieldFilter);
+}
+/**
+ *
+ * @param {FilterRangeNumber} fieldFilter
+ * @return {boolean}
+ */
+function validateFilterRangeNumber(fieldFilter) {
+    return fieldFilter === typeof "object" &&
+        (!fieldFilter.min || isNumber(fieldFilter.min)) && (!fieldFilter.max || isNumber(fieldFilter.max));
+}
+/**
+ *
+ * @param {FilterComplexNumber} fieldFilter
+ * @return {boolean}
+ */
+function validateFilterComplexNumber(fieldFilter) {
+    return fieldFilter === typeof "object" &&
+        (isDefinedString(fieldFilter.type) && fieldFilter.values?.every(value => isNumber(value)));
+}
+
+/**
+ *
+ * @param {*} fieldFilter
+ * @return {boolean}
+ */
+function validateString(fieldFilter){
+    return isDefinedString(fieldFilter) ||
+        (Array.isArray(fieldFilter) && fieldFilter.every(value => validateString(value))) ||
+        validateFilterComplexString(fieldFilter);
+}
+/**
+ *
+ * @param {FilterComplexString} fieldFilter
+ * @return {boolean}
+ */
+function validateFilterComplexString(fieldFilter) {
+    return fieldFilter === typeof "object" &&
+        (isDefinedString(fieldFilter.type) && fieldFilter.values?.every(value => isDefinedString(value)));
+}
+
+/**
+ *
+ * @param {Sort} sort
+ */
+function validateSort(sort) {
+    // TODO
+    return [];
+}
+
+/**
+ *
+ * @param {Listing} listing
+ */
+function validateListing(listing) {
+    // TODO
+    return [];
+}

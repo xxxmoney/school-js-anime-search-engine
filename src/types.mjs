@@ -1,4 +1,12 @@
 
+export class Validation {
+    /** @type {number|string} */
+    identifier
+
+    /** @type {Array.<string|Validation>} */
+    validations;
+}
+
 export class RawData {
     /** @type {number|string|undefined} */
     id;
@@ -33,27 +41,19 @@ export class Data {
     year;
 }
 
-export class FilterNumberRange {
-    /** @type {number|undefined} */
-    min;
-    /** @type {number|undefined} */
-    max;
-}
-
-export class FilterComplex {
-    /** @type {string|undefined} */
-    type;
-    /** @type {Array<string|number>|undefined} */
-    values;
-}
-
 /**
- * @extends {Record<string, Filter>}
+ * @typedef {number|string|Array.<string>|undefined} Field
  */
-export class FilterByField {}
+export {}
 
-/** @type {string|number|FilterNumberRange|FilterComplex} */
-export class Filter {}
+export class Query {
+    /** @type {FilterByField|undefined} */
+    filter;
+    /** @type {Sort|undefined} */
+    sort;
+    /** @type {Listing|undefined} */
+    listing;
+}
 
 export class Sort {
     /** @type {string|undefined} */
@@ -69,13 +69,51 @@ export class Listing {
     page;
 }
 
-export class Query {
-    /** @type {FilterByField|undefined} */
-    filter;
-    /** @type {Sort|undefined} */
-    sort;
-    /** @type {Listing|undefined} */
-    listing;
+/**
+ * @typedef {number|Array.<number>|FilterRangeNumber|FilterComplexNumber|undefined} FilterNumber
+ */
+export {}
+
+/**
+ * @typedef {string|Array.<string>|FilterComplexString|undefined} FilterString
+ */
+export {}
+
+export class FilterByField {
+    /** @type {FilterNumber} */
+    id;
+    /** @type {FilterString} */
+    title;
+    /** @type {FilterString} */
+    episodes;
+    /** @type {FilterNumber} */
+    score;
+    /** @type {FilterString} */
+    status;
+    /** @type {FilterString} */
+    genres;
+    /** @type {FilterNumber} */
+    year;
+}
+
+export class FilterRangeNumber {
+    /** @type {number|undefined} */
+    min;
+    /** @type {number|undefined} */
+    max;
+}
+
+export class FilterComplexString {
+    /** @type {string|undefined} */
+    type;
+    /** @type {Array<string|number>|undefined} */
+    values;
+}
+export class FilterComplexNumber{
+    /** @type {string|undefined} */
+    type;
+    /** @type {Array<number>|undefined} */
+    values;
 }
 
 export class Result {

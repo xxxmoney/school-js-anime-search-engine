@@ -1,5 +1,10 @@
 import {isSubstring} from "./helpers.mjs";
-import {Data, Result, Query, FilterByField, Filter} from "./types.mjs";
+import {Data, Result, Query, FilterByField} from "./types.mjs";
+/** @typedef {import('./types.mjs').FilterNumber} */
+/** @typedef {import('./types.mjs').FilterString} */
+/** @typedef {import('./types.mjs').Field} */
+import {validateQuery} from "./validation.mjs";
+import {ValidationError} from "./errors.mjs";
 
 const FIELD_NAMES = ["id", "title", "episodes", "score", "status", "genres", "year"];
 /**
@@ -15,6 +20,10 @@ const cacheListByQuery = new Map();
  * @returns {Result} - Output object
  */
 export function search(list, query = {}) {
+    const validations = validateQuery(list);
+    if (validations.length > 0) {
+        throw new ValidationError(validations);
+    }
     // TODO: validation of query - maybe self-made schema validation?
 
     const queryJson = JSON.stringify(query).toLowerCase().trim();
@@ -123,8 +132,8 @@ function satisfiesField(item, fieldName, filterByField) {
 /**
  * Whether item value satisfies filter
  *
- * @param {string|number|Array.<string>} fieldValue
- * @param {Filter} fieldFilter
+ * @param {Field} fieldValue
+ * @param {FilterNumber|FilterString} fieldFilter
  * @returns {boolean}
  */
 function satisfiesFilterList(fieldValue, fieldFilter) {
@@ -140,8 +149,8 @@ function satisfiesFilterList(fieldValue, fieldFilter) {
 /**
  * Whether item value satisfies simple filter
  *
- * @param fieldValue
- * @param fieldFilter
+ * @param {Field} fieldValue
+ * @param {FilterNumber|FilterString} fieldFilter
  * @returns {boolean}
  */
 function satisfiesFilterSimple(fieldValue, fieldFilter) {
@@ -170,8 +179,8 @@ function satisfiesFilterSimple(fieldValue, fieldFilter) {
 /**
  * Whether item value satisfies complex filter
  *
- * @param fieldValues
- * @param fieldFilter
+ * @param {Field} fieldValues
+ * @param {FilterNumber|FilterString} fieldFilter
  * @returns {boolean}
  */
 function satisfiesFilterComplex(fieldValues, fieldFilter) {
