@@ -29,8 +29,15 @@ export function search(list, query = {}) {
         cacheListByQuery.set(queryJson, filtered);
     }
 
+    let listing;
+    if (query.listing?.limit && query.listing?.page) {
+        const startIndex = query.listing.limit * (query.listing.page - 1);
+        const endIndex = startIndex + query.listing.limit;
+        listing = filtered.slice(startIndex, endIndex);
+    }
+
     return {
-        data: filtered,
+        data: listing ?? filtered,
         total: filtered.length,
         page: query.listing?.page ?? null,
         limit: query.listing?.limit ?? null,
@@ -65,12 +72,6 @@ export function filterList(list, query = {}) {
 
             return 0; // No order change
         })
-    }
-
-    if (query.listing?.limit && query.listing?.page) {
-        const startIndex = query.listing.limit * (query.listing.page - 1);
-        const endIndex = startIndex + query.listing.limit;
-        filtered = filtered.slice(startIndex, endIndex);
     }
 
     return filtered;
