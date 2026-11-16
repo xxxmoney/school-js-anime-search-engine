@@ -1,10 +1,14 @@
 import {isSubstring} from "./helpers.mjs";
-import {Data, Result, Query, FilterByField, Filter, FilterNumberRange, FilterComplex, Sort, Listing} from "./types.mjs";
+import {Data, Result, Query, FilterByField, Filter} from "./types.mjs";
 
 const FIELD_NAMES = ["id", "title", "episodes", "score", "status", "genres", "year"];
+/**
+ * @type {Map<string, Array.<Data>>}
+ */
+const cacheListByQuery = new Map();
 
 /**
- * Searches data against query object - filtering, sorting, pagination
+ * Searches data against query object with caching - filtering, sorting, pagination
  *
  * @param {Array<Data>} list - Data
  * @param {Query} query - Query object
@@ -13,13 +17,45 @@ const FIELD_NAMES = ["id", "title", "episodes", "score", "status", "genres", "ye
 export function search(list, query = {}) {
     // TODO: validation of query - maybe self-made schema validation?
 
-    const filtered = list
+    const queryJson = JSON.stringify(query).toLowerCase().trim();
+
+    let filtered;
+    if (cacheListByQuery.has(queryJson)) {
+        console.debug(`Using cache for query: '${queryJson}'`);
+        filtered = cacheListByQuery.get(queryJson);
+    } else {
+        console.debug(`Filtering list for query: '${queryJson}'`);
+        filtered = filterList(list, query);
+        cacheListByQuery.set(queryJson, filtered);
+    }
+
+    return {
+        data: filtered,
+        total: filtered.length,
+        page: query.listing?.page ?? null,
+        limit: query.listing?.limit ?? null,
+        totalPages: query.listing?.limit ? Math.ceil(filtered.length / query.listing.limit) : null,
+    };
+}
+
+/**
+ * Filter list based on filtering, sorting, pagination
+ *
+ * @param {Array<Data>} list - Data
+ * @param {Query} query - Query object
+ * @returns {Array.<Data>} - Filtered data
+ */
+export function filterList(list, query = {}) {
+    let filtered = list
         .filter(item => satisfiesFilterItem(item, query.filter ?? {}));
 
     if (query.sort?.by && query.sort?.order) {
-        filtered.sort((a, b) => {
-            const sorting = a[query.sort.by] < b[query.sort.by];
+        filtered = filtered.toSorted((a, b) => {
+            if (a[query.sort.by] === b[query.sort.by]) {
+                return 0; // No order change
+            }
 
+            const sorting = a[query.sort.by] < b[query.sort.by];
             if (query.sort.order === "asc") {
                 return sorting ? -1 : 1;
             }
@@ -31,20 +67,13 @@ export function search(list, query = {}) {
         })
     }
 
-    let listing = null;
     if (query.listing?.limit && query.listing?.page) {
         const startIndex = query.listing.limit * (query.listing.page - 1);
         const endIndex = startIndex + query.listing.limit;
-        listing = filtered.slice(startIndex, endIndex);
+        filtered = filtered.slice(startIndex, endIndex);
     }
 
-    return {
-        data: listing ?? filtered,
-        total: filtered.length,
-        page: query.listing?.page ?? null,
-        limit: query.listing?.limit ?? null,
-        totalPages: query.listing?.limit ? Math.ceil(filtered.length / query.listing.limit) : null,
-    };
+    return filtered;
 }
 
 /**
