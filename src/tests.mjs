@@ -2,7 +2,7 @@ import {search} from "./search.mjs";
 
 // TODO: could also do the assert, etc - whole test case
 function testCase(name, func, ids) {
-    const filteredIds = func().map(item => item.id).toSorted();
+    const filteredIds = func().map(item => item.id).toSorted((a, b) => a - b);
     console.log(name);
     console.log("Expected: ", ids);
     console.log("Actual: ", filteredIds);

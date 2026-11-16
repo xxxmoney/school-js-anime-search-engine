@@ -5,8 +5,10 @@ import {search} from './search.mjs';
 
 // Refer to `./tests.mjs` for testing
 
+console.debug = () => {}; // Disable debug log
+
 const list = sanitize(data);
 
-const filtered = search(list, { filter: { genres: { type: "AND", values: ["action", "fantasy"] } } });
+const filtered = search(list, { filter: { genres: { type: "OR", values: ["Mecha", "Racing"] } } });
 
-console.log(JSON.stringify(filtered, null, 2));
+console.log(filtered.data.map(item => item.id));
