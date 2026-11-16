@@ -22,7 +22,6 @@ export function search(list, query = {}) {
     if (validations.length > 0) {
         throw new ValidationError(...validations);
     }
-    // TODO: validation of query - maybe self-made schema validation?
 
     const queryJson = JSON.stringify(query).toLowerCase().trim();
 

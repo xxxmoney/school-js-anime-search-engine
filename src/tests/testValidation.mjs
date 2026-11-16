@@ -1,7 +1,6 @@
 import {testCase} from "./util.mjs";
 import {validateQuery} from "../validation.mjs";
 
-
 export function testValidateQueryFilter() {
     console.debug = () => {}; // Disable debug log
     console.log("[testValidateQueryFilter]");
