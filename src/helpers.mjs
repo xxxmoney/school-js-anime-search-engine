@@ -32,6 +32,17 @@ export function isDefinedString(value) {
  * @param {*} value
  * @returns {boolean}
  */
+export function isOnlyObject(value) {
+    return typeof value === "object" && !Array.isArray(value);
+}
+
+/**
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 export function isNone(value) {
     return value === undefined || value === null;
 }
+
+

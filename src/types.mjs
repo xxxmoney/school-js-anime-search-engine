@@ -121,4 +121,6 @@ export class Result {
     page;
     /** @type {number|undefined} */
     limit;
+    /** @type {number|undefined} */
+    totalPages;
 }

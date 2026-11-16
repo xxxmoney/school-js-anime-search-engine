@@ -1,5 +1,5 @@
 import {Query, FilterByField, Sort, Listing, Validation, FilterRangeNumber, FilterComplexNumber, FilterComplexString} from "./types.mjs";
-import {isDefinedString, isNone, isNumber} from "./helpers.mjs";
+import {isDefinedString, isNone, isNumber, isOnlyObject} from "./helpers.mjs";
 
 /**
  *
@@ -65,7 +65,7 @@ function validateFilter(filter) {
  * @return {boolean}
  */
 function validateNumber(fieldFilter) {
-    return fieldFilter === typeof "number" ||
+    return typeof fieldFilter === "number" ||
         (Array.isArray(fieldFilter) && fieldFilter.every(value => validateNumber(value))) ||
         validateFilterRangeNumber(fieldFilter) || validateFilterComplexNumber(fieldFilter);
 }
@@ -75,7 +75,7 @@ function validateNumber(fieldFilter) {
  * @return {boolean}
  */
 function validateFilterRangeNumber(fieldFilter) {
-    return fieldFilter === typeof "object" &&
+    return isOnlyObject(fieldFilter) && !Array.isArray(fieldFilter) &&
         (!fieldFilter.min || isNumber(fieldFilter.min)) && (!fieldFilter.max || isNumber(fieldFilter.max));
 }
 /**
@@ -84,7 +84,7 @@ function validateFilterRangeNumber(fieldFilter) {
  * @return {boolean}
  */
 function validateFilterComplexNumber(fieldFilter) {
-    return fieldFilter === typeof "object" &&
+    return isOnlyObject(fieldFilter) &&
         (isDefinedString(fieldFilter.type) && fieldFilter.values?.every(value => isNumber(value)));
 }
 
@@ -104,7 +104,7 @@ function validateString(fieldFilter){
  * @return {boolean}
  */
 function validateFilterComplexString(fieldFilter) {
-    return fieldFilter === typeof "object" &&
+    return isOnlyObject(fieldFilter) &&
         (isDefinedString(fieldFilter.type) && fieldFilter.values?.every(value => isDefinedString(value)));
 }
 

@@ -7,14 +7,14 @@
  */
 export function testCase(name, func, expected) {
     const actual = func();
-    console.log(name);
-    console.log("Actual: ", actual);
-    console.log("Expected: ", expected);
+    console.log(`\t${name}`);
+    console.log("\tActual: ", actual);
+    console.log("\tExpected: ", expected);
     const passes = JSON.stringify(actual) === JSON.stringify(expected);
     if (passes) {
-        console.log("Test passed ✅");
+        console.log("\tTest passed ✅");
     } else {
-        console.error("Test failed ❌");
+        console.error("\tTest failed ❌");
     }
-    console.log("--------------------");
+    console.log("\t--------------------");
 }

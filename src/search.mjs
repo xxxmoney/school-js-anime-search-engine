@@ -1,4 +1,4 @@
-import {isSubstring} from "./helpers.mjs";
+import {isOnlyObject, isSubstring} from "./helpers.mjs";
 import {Data, Result, Query, FilterByField} from "./types.mjs";
 /** @import { Field, FilterNumber, FilterString } from "./types.mjs" */
 import {validateQuery} from "./validation.mjs";
@@ -164,7 +164,7 @@ function satisfiesFilterSimple(fieldValue, fieldFilter) {
 
         return matches;
     }
-    else if (typeof fieldFilter === "object" && (fieldFilter.min || fieldFilter.max)) {
+    else if (isOnlyObject(fieldFilter) && (fieldFilter.min || fieldFilter.max)) {
         const matches = (!fieldFilter.min || fieldValue >= fieldFilter.min) && (!fieldFilter.max || fieldValue <= fieldFilter.max);
         console.debug(`Using object number filter: '${fieldFilter.min || ""}-${fieldFilter.max || ""}':'${fieldValue}' => ${matches}`);
 
@@ -182,7 +182,7 @@ function satisfiesFilterSimple(fieldValue, fieldFilter) {
  * @returns {boolean}
  */
 function satisfiesFilterComplex(fieldValues, fieldFilter) {
-    if (typeof fieldFilter === "object" && fieldFilter.type && fieldFilter.values) {
+    if (isOnlyObject(fieldFilter) && fieldFilter.type && fieldFilter.values) {
         const type = fieldFilter.type.toLowerCase().trim();
         const filters = fieldFilter.values.map(value => value.toLowerCase().trim());
         const valuesFormatted = fieldValues.map(value => value.toLowerCase().trim());
