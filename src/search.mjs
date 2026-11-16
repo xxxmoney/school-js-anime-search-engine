@@ -43,7 +43,7 @@ export function search(list, query = {}) {
         total: filtered.length,
         page: query.listing?.page ?? null,
         limit: query.listing?.limit ?? null,
-        totalPages: query.listing?.limit ? (filtered.length / query.listing.limit) : null,
+        totalPages: query.listing?.limit ? Math.ceil(filtered.length / query.listing.limit) : null,
     };
 }
 

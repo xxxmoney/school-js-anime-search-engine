@@ -9,6 +9,6 @@ console.debug = () => {}; // Disable debug log
 
 const list = sanitize(data);
 
-const filtered = search(list, { filter: { id: [1, 3, 8] }, sort: { by: "title", order: "asc" } });
+const filtered = search(list, { filter: { genres: "action" }, sort: { by: "title", order: "asc" }, listing: { limit: 5, page: 2 } });
 
-console.log(JSON.stringify(filtered));
+console.log(JSON.stringify(filtered, null, 2));
