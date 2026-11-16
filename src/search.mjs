@@ -1,8 +1,6 @@
 import {isSubstring} from "./helpers.mjs";
 import {Data, Result, Query, FilterByField} from "./types.mjs";
-/** @typedef {import('./types.mjs').FilterNumber} */
-/** @typedef {import('./types.mjs').FilterString} */
-/** @typedef {import('./types.mjs').Field} */
+/** @import { Field, FilterNumber, FilterString } from "./types.mjs" */
 import {validateQuery} from "./validation.mjs";
 import {ValidationError} from "./errors.mjs";
 

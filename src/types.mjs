@@ -24,6 +24,10 @@ export class RawData {
     year;
 }
 
+/**
+ * @typedef {number|string|Array.<string>|undefined} Field
+ */
+
 export class Data {
     /** @type {number} */
     id;
@@ -40,11 +44,6 @@ export class Data {
     /** @type {number} */
     year;
 }
-
-/**
- * @typedef {number|string|Array.<string>|undefined} Field
- */
-export {}
 
 export class Query {
     /** @type {FilterByField|undefined} */
@@ -72,12 +71,9 @@ export class Listing {
 /**
  * @typedef {number|Array.<number>|FilterRangeNumber|FilterComplexNumber|undefined} FilterNumber
  */
-export {}
-
 /**
  * @typedef {string|Array.<string>|FilterComplexString|undefined} FilterString
  */
-export {}
 
 export class FilterByField {
     /** @type {FilterNumber} */
