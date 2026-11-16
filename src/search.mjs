@@ -20,7 +20,7 @@ const cacheListByQuery = new Map();
 export function search(list, query = {}) {
     const validations = validateQuery(list);
     if (validations.length > 0) {
-        throw new ValidationError(validations);
+        throw new ValidationError(...validations);
     }
     // TODO: validation of query - maybe self-made schema validation?
 
