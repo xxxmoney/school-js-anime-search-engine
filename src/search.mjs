@@ -1,7 +1,7 @@
 import {isSubstring} from "./helpers.mjs";
 import {Data, Result, Query, FilterByField, Filter, FilterNumberRange, FilterComplex, Sort, Listing} from "./types.mjs";
 
-const FIELD_NAMES = ["title", "episodes", "score", "status", "genres", "year"];
+const FIELD_NAMES = ["id", "title", "episodes", "score", "status", "genres", "year"];
 
 /**
  * Searches data against query object - filtering, sorting, pagination
@@ -12,20 +12,38 @@ const FIELD_NAMES = ["title", "episodes", "score", "status", "genres", "year"];
  */
 export function search(list, query = {}) {
     // TODO: validation of query - maybe self-made schema validation?
-    // TODO: prolly mode defined js-doc?
 
-    const filtered = list.filter(item => satisfiesFilterItem(item, query.filter ?? {}));
+    const filtered = list
+        .filter(item => satisfiesFilterItem(item, query.filter ?? {}));
 
-    // TODO: sort
-    // TODO: paging
+    if (query.sort?.by && query.sort?.order) {
+        filtered.sort((a, b) => {
+            const sorting = a[query.sort.by] < b[query.sort.by];
 
-    // TODO: output object
+            if (query.sort.order === "asc") {
+                return sorting ? -1 : 1;
+            }
+            else if (query.sort.order === "desc") {
+                return sorting ? 1 : -1;
+            }
+
+            return 0; // No order change
+        })
+    }
+
+    let listing = null;
+    if (query.listing?.limit && query.listing?.page) {
+        const startIndex = query.listing.limit * (query.listing.page - 1);
+        const endIndex = startIndex + query.listing.limit;
+        listing = filtered.slice(startIndex, endIndex);
+    }
+
     return {
-        data: filtered,
-        total: null,
-        page: null,
-        limit: null,
-        totalPages: null,
+        data: listing ?? filtered,
+        total: filtered.length,
+        page: query.listing?.page ?? null,
+        limit: query.listing?.limit ?? null,
+        totalPages: query.listing?.limit ? (filtered.length / query.listing.limit) : null,
     };
 }
 
