@@ -1,7 +1,8 @@
+import {RawData, Data} from "./types.mjs";
 
 /**
- * @param {Array} rawList - Původní "špinavá" data ze serveru
- * @returns {Array} - Očištěná data (ať se s nimi dá dobře pracovat)
+ * @param {Array<RawData>} rawList - Raw data with inconsistencies
+ * @returns {Array<Data>} - Očištěná data (ať se s nimi dá dobře pracovat)
  */
 export function sanitize(rawList) {
     // TODO: validation rawList?

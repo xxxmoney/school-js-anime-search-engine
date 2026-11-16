@@ -1,17 +1,20 @@
 import {isSubstring} from "./helpers.mjs";
+import {Data, Result, Query, FilterByField, Filter, FilterNumberRange, FilterComplex, Sort, Listing} from "./types.mjs";
 
-const FIELDS = ["title", "episodes", "score", "status", "genres", "year"];
+const FIELD_NAMES = ["title", "episodes", "score", "status", "genres", "year"];
 
 /**
- * @param {Array} list - Data
- * @param {Object} query - Query object
- * @returns {Object} - OUtput object
+ * Searches data against query object - filtering, sorting, pagination
+ *
+ * @param {Array<Data>} list - Data
+ * @param {Query} query - Query object
+ * @returns {Result} - Output object
  */
 export function search(list, query = {}) {
     // TODO: validation of query - maybe self-made schema validation?
     // TODO: prolly mode defined js-doc?
 
-    const filtered = list.filter(item => satisfiesFilterItem(item, query.filter));
+    const filtered = list.filter(item => satisfiesFilterItem(item, query.filter ?? {}));
 
     // TODO: sort
     // TODO: paging
@@ -22,16 +25,23 @@ export function search(list, query = {}) {
         total: null,
         page: null,
         limit: null,
-        totalPages: null
+        totalPages: null,
     };
 }
 
+/**
+ * Whether item satisfies the filter
+ *
+ * @param {Data} item - Data
+ * @param {FilterByField} filter - Query object
+ * @returns {boolean} - Output object
+ */
 function satisfiesFilterItem(item, filter) {
     console.debug(`Checking item: ${JSON.stringify(item)} against filter: ${JSON.stringify(filter)}`);
 
-    for (const field of FIELDS) {
-        const isFieldSatisfied = satisfiesField(item, field, filter);
-        console.debug(`Item satisfies filter for field '${field}': ${isFieldSatisfied}`);
+    for (const fieldName of FIELD_NAMES) {
+        const isFieldSatisfied = satisfiesField(item, fieldName, filter);
+        console.debug(`Item satisfies filter for field '${fieldName}': ${isFieldSatisfied}`);
 
         if (!isFieldSatisfied) {
             return false;
@@ -41,10 +51,18 @@ function satisfiesFilterItem(item, filter) {
     return true;
 }
 
-function satisfiesField(item, field, filter) {
-    const fieldValue = item[field];
-    const fieldFilter = filter[field];
-    console.debug(`Filtering field '${field}' with filter: '${JSON.stringify(filter)}'`);
+/**
+ * Whether item satisfies the filter for a specific field
+ *
+ * @param {Data} item
+ * @param {string} fieldName
+ * @param {FilterByField} filterByField
+ * @returns {boolean}
+ */
+function satisfiesField(item, fieldName, filterByField) {
+    const fieldValue = item[fieldName];
+    const fieldFilter = filterByField[fieldName];
+    console.debug(`Filtering field '${fieldName}' with filter: '${JSON.stringify(filterByField)}'`);
 
     if (!Array.isArray(fieldValue)) {
         return satisfiesFilterSimple(fieldValue, fieldFilter) && satisfiesFilterList(fieldValue, fieldFilter);
@@ -54,6 +72,13 @@ function satisfiesField(item, field, filter) {
         fieldValue.some(value => satisfiesFilterSimple(value, fieldFilter) && satisfiesFilterList(value, fieldFilter));
 }
 
+/**
+ * Whether item value satisfies filter
+ *
+ * @param {string|number|Array.<string>} fieldValue
+ * @param {Filter} fieldFilter
+ * @returns {boolean}
+ */
 function satisfiesFilterList(fieldValue, fieldFilter) {
     if (Array.isArray(fieldFilter)) {
         console.debug(`Using array filter`);
@@ -64,6 +89,13 @@ function satisfiesFilterList(fieldValue, fieldFilter) {
     return true;
 }
 
+/**
+ * Whether item value satisfies simple filter
+ *
+ * @param fieldValue
+ * @param fieldFilter
+ * @returns {boolean}
+ */
 function satisfiesFilterSimple(fieldValue, fieldFilter) {
     if (typeof fieldFilter === "string") {
         const matches = isSubstring(fieldValue, fieldFilter);
@@ -87,11 +119,19 @@ function satisfiesFilterSimple(fieldValue, fieldFilter) {
     return true;
 }
 
+/**
+ * Whether item value satisfies complex filter
+ *
+ * @param fieldValues
+ * @param fieldFilter
+ * @returns {boolean}
+ */
 function satisfiesFilterComplex(fieldValues, fieldFilter) {
     if (typeof fieldFilter === "object" && fieldFilter.type && fieldFilter.values) {
         const type = fieldFilter.type.toLowerCase().trim();
         const filters = fieldFilter.values.map(value => value.toLowerCase().trim());
         const valuesFormatted = fieldValues.map(value => value.toLowerCase().trim());
+
         if (type === "and") {
             const matches = filters.every(value => valuesFormatted.some(formatted => isSubstring(formatted, value)));
             console.debug(`Using object AND filter: '${JSON.stringify(filters)}':'${JSON.stringify(valuesFormatted)}' => ${matches}`);

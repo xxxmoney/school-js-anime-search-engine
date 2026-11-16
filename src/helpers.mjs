@@ -1,4 +1,10 @@
 
+/**
+ *
+ * @param {string | number | undefined} value
+ * @param {string | number | undefined} term
+ * @returns {boolean}
+ */
 export function isSubstring(value, term) {
-    return value?.toString().toLowerCase().trim().includes(term?.toString().toLowerCase().trim());
+    return Boolean(value?.toString().toLowerCase().trim().includes(term?.toString().toLowerCase().trim()));
 }
