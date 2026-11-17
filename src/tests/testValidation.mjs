@@ -25,8 +25,30 @@ export function testValidateQueryFilter() {
         () => validateQuery({ filter: { id: ["lmao", "monka"] } }),
         [{ identifier: "filter", validations: ["id"] }]
     );
-
-    // TODO: other test cases - min, max, type, values, etc
+    testCase("Id min max strings",
+        () => validateQuery({ filter: { id: { min: "Over the", max: "rainbow" } } }),
+        [{ identifier: "filter", validations: ["id"] }]
+    );
+    testCase("Id min max",
+        () => validateQuery({ filter: { id: { min: 10, max: 20 } } }),
+        []
+    );
+    testCase("Id complex OR string",
+        () => validateQuery({ filter: { id: { type: "OR", values: ["over", "the", "rainbow"] } } }),
+        [{ identifier: "filter", validations: ["id"] }]
+    );
+    testCase("Id complex OR",
+        () => validateQuery({ filter: { id: { type: "OR", values: [10, 20] } } }),
+        []
+    );
+    testCase("Genres complex AND number",
+        () => validateQuery({ filter: { genres: { type: "AND", values: [10, 20] } } }),
+        [{ identifier: "filter", validations: ["genres"] }]
+    );
+    testCase("Genres complex AND",
+        () => validateQuery({ filter: { genres: { type: "AND", values: ["action", "racing"] } } }),
+        []
+    );
 }
 
 export function testValidateQuerySort() {

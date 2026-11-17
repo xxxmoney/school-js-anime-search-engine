@@ -76,7 +76,8 @@ function validateNumber(fieldFilter) {
  */
 function validateFilterRangeNumber(fieldFilter) {
     return isOnlyObject(fieldFilter) && !Array.isArray(fieldFilter) &&
-        (!fieldFilter.min || isNumber(fieldFilter.min)) && (!fieldFilter.max || isNumber(fieldFilter.max));
+        (!isNone(fieldFilter.min) || !isNone(fieldFilter.max)) &&
+        (isNone(fieldFilter.min) || isNumber(fieldFilter.min)) && (isNone(fieldFilter.max) || isNumber(fieldFilter.max));
 }
 /**
  *
