@@ -124,3 +124,20 @@ export class Result {
     /** @type {number|undefined} */
     totalPages;
 }
+
+export class Summary {
+    /** @type {number} */
+    total;
+    /** @type {number} */
+    averageScore;
+    /** @type {number} */
+    averageEpisodes;
+    /** @type {string} */
+    mostStatus;
+    /** @type {string} */
+    leastStatus;
+    /** @type {number} */
+    minYear;
+    /** @type {number} */
+    maxYear;
+}

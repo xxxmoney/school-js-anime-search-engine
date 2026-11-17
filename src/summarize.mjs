@@ -1,12 +1,11 @@
+import {Data, Result, Query} from "./types.mjs";
 
 /**
- * @param {Array} list - Data
- * @param {Object} query - Query objekt pro filtraci
- * @returns {Object} - Statistiky - minimálně 5 různých vlastností - nechám
- strukturu na vás
+ * @param {Array<Data>} list - Data
+ * @param {Query} query - Query object
+ * @returns {Result} - Output object
  */
 export function summarize(list, query = {}) {
-
     // TODO
 }
 

@@ -24,7 +24,7 @@ export function isNumber(value) {
  * @returns {boolean}
  */
 export function isDefinedString(value) {
-    return typeof value === "string" && value;
+    return typeof value === "string" && value.length >= 0;
 }
 
 /**
@@ -32,8 +32,8 @@ export function isDefinedString(value) {
  * @param {*} value
  * @returns {boolean}
  */
-export function isOnlyObject(value) {
-    return typeof value === "object" && !Array.isArray(value);
+export function isObject(value) {
+    return typeof value === "object" && value && !Array.isArray(value);
 }
 
 /**
