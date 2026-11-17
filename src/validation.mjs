@@ -1,5 +1,6 @@
 import {Query, FilterByField, Sort, Listing, Validation, FilterRangeNumber, FilterComplexNumber, FilterComplexString} from "./types.mjs";
 import {isDefinedString, isNone, isNumber, isOnlyObject} from "./helpers.mjs";
+/** @import { FilterNumber, FilterString } from "./types.mjs" */
 
 /**
  *
@@ -28,31 +29,80 @@ export function validateQuery(query) {
 
 /**
  *
- * @param {FilterByField} filter
- * @returns {Array<Validation>}
+ * @param {Sort} sort
  */
-function validateFilter(filter) {
+function validateSort(sort) {
+    /** @type {Array<string>} */
     const validations = [];
 
-    if (!isNone(filter.id) && !validateNumber(filter.id)) {
+    if (isNone(sort)) {
+        return validations;
+    }
+
+    if (!isNone(sort.by) && !isDefinedString(sort.by)) {
+        validations.push("by");
+    }
+    if (!isNone(sort.order) && !isDefinedString(sort.order)) {
+        validations.push("order");
+    }
+
+    return validations;
+}
+
+/**
+ *
+ * @param {Listing} listing
+ */
+function validateListing(listing) {
+    /** @type {Array<string>} */
+    const validations = [];
+
+    if (isNone(listing)) {
+        return validations;
+    }
+
+    if (!isNone(listing.page) && !isNumber(listing.page)) {
+        validations.push("page");
+    }
+    if (!isNone(listing.limit) && !isNumber(listing.limit)) {
+        validations.push("limit");
+    }
+
+    return validations;
+}
+
+/**
+ *
+ * @param {FilterByField} filter
+ * @returns {Array<string>}
+ */
+function validateFilter(filter) {
+    /** @type {Array<string>} */
+    const validations = [];
+
+    if (isNone(filter)) {
+        return validations;
+    }
+
+    if (!isNone(filter.id) && !validateFilterNumber(filter.id)) {
         validations.push("id");
     }
-    if (!isNone(filter.title) && !validateString(filter.title)) {
+    if (!isNone(filter.title) && !validateFilterString(filter.title)) {
         validations.push("title");
     }
-    if (!isNone(filter.episodes) && !validateNumber(filter.episodes)) {
+    if (!isNone(filter.episodes) && !validateFilterNumber(filter.episodes)) {
         validations.push("episodes");
     }
-    if (!isNone(filter.score) && !validateNumber(filter.score)) {
+    if (!isNone(filter.score) && !validateFilterNumber(filter.score)) {
         validations.push("score");
     }
-    if (!isNone(filter.status) && !validateString(filter.status)) {
+    if (!isNone(filter.status) && !validateFilterString(filter.status)) {
         validations.push("status");
     }
-    if (!isNone(filter.genres) && !validateString(filter.genres)) {
+    if (!isNone(filter.genres) && !validateFilterString(filter.genres)) {
         validations.push("genres");
     }
-    if (!isNone(filter.year) && !validateString(filter.year)) {
+    if (!isNone(filter.year) && !validateFilterString(filter.year)) {
         validations.push("year");
     }
 
@@ -61,12 +111,12 @@ function validateFilter(filter) {
 
 /**
  *
- * @param {*} fieldFilter
+ * @param {FilterNumber} fieldFilter
  * @return {boolean}
  */
-function validateNumber(fieldFilter) {
+function validateFilterNumber(fieldFilter) {
     return typeof fieldFilter === "number" ||
-        (Array.isArray(fieldFilter) && fieldFilter.every(value => validateNumber(value))) ||
+        (Array.isArray(fieldFilter) && fieldFilter.every(value => validateFilterNumber(value))) ||
         validateFilterRangeNumber(fieldFilter) || validateFilterComplexNumber(fieldFilter);
 }
 /**
@@ -88,15 +138,14 @@ function validateFilterComplexNumber(fieldFilter) {
     return isOnlyObject(fieldFilter) &&
         (isDefinedString(fieldFilter.type) && fieldFilter.values?.every(value => isNumber(value)));
 }
-
 /**
  *
- * @param {*} fieldFilter
+ * @param {FilterString} fieldFilter
  * @return {boolean}
  */
-function validateString(fieldFilter){
+function validateFilterString(fieldFilter){
     return isDefinedString(fieldFilter) ||
-        (Array.isArray(fieldFilter) && fieldFilter.every(value => validateString(value))) ||
+        (Array.isArray(fieldFilter) && fieldFilter.every(value => validateFilterString(value))) ||
         validateFilterComplexString(fieldFilter);
 }
 /**
@@ -107,22 +156,4 @@ function validateString(fieldFilter){
 function validateFilterComplexString(fieldFilter) {
     return isOnlyObject(fieldFilter) &&
         (isDefinedString(fieldFilter.type) && fieldFilter.values?.every(value => isDefinedString(value)));
-}
-
-/**
- *
- * @param {Sort} sort
- */
-function validateSort(sort) {
-    // TODO
-    return [];
-}
-
-/**
- *
- * @param {Listing} listing
- */
-function validateListing(listing) {
-    // TODO
-    return [];
 }

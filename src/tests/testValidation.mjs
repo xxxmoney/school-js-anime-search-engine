@@ -52,11 +52,47 @@ export function testValidateQueryFilter() {
 }
 
 export function testValidateQuerySort() {
-    // TODO
+    console.debug = () => {}; // Disable debug log
+    console.log("[testValidateQuerySort]");
+
+    testCase("By number",
+        () => validateQuery({ sort: { by: 69 } }),
+        [{ identifier: "sort", validations: ["by"] }]
+    );
+    testCase("By string",
+        () => validateQuery({ sort: { by: "title" } }),
+        []
+    );
+    testCase("Order number",
+        () => validateQuery({ sort: { order: 69 } }),
+        [{ identifier: "sort", validations: ["order"] }]
+    );
+    testCase("Order string",
+        () => validateQuery({ sort: { order: "asc" } }),
+        []
+    );
 }
 
 export function testValidateQueryListing() {
-    // TODO
+    console.debug = () => {}; // Disable debug log
+    console.log("[testValidateQueryListing]");
+
+    testCase("Page string",
+        () => validateQuery({ listing: { page: "et" } }),
+        [{ identifier: "listing", validations: ["page"] }]
+    );
+    testCase("Page number",
+        () => validateQuery({ listing: { page: 9 } }),
+        []
+    );
+    testCase("Limit string",
+        () => validateQuery({ listing: { limit: "tu" } }),
+        [{ identifier: "listing", validations: ["limit"] }]
+    );
+    testCase("Limit number",
+        () => validateQuery({ listing: { limit: 11 } }),
+        []
+    );
 }
 
 

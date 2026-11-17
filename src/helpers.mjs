@@ -15,7 +15,7 @@ export function isSubstring(value, term) {
  * @returns {boolean}
  */
 export function isNumber(value) {
-    return typeof value === "number" && !isNaN(value);
+    return typeof value === "number" && !Number.isNaN(value);
 }
 
 /**
