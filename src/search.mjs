@@ -4,7 +4,7 @@ import {Data, Result, Query, FilterByField} from "./types.mjs";
 import {validateQuery} from "./validation.mjs";
 import {ValidationError} from "./errors.mjs";
 
-const FIELD_NAMES = ["id", "title", "episodes", "score", "status", "genres", "year"];
+const FIELD_NAMES = Object.keys(new Data());
 /** @type {Map<string, Array.<Data>>} */
 const cacheListByQuery = new Map();
 
