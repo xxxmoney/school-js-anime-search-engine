@@ -12,6 +12,8 @@ export function validateQuery(query) {
         return [];
     }
 
+    console.debug("Validating query: ", query)
+
     /** @type {Array<Validation>} */
     const validations = [];
 
@@ -40,12 +42,16 @@ function validateSort(sort) {
         return [];
     }
 
+    console.debug("Validating sort: ", sort)
+
     /** @type {Array<string>} */
     const validations = [];
 
+    console.debug("Validating by")
     if (!isNone(sort.by) && !isDefinedString(sort.by)) {
         validations.push("by");
     }
+    console.debug("Validating order")
     if (!isNone(sort.order) && !isDefinedString(sort.order)) {
         validations.push("order");
     }
@@ -62,12 +68,16 @@ function validateListing(listing) {
         return [];
     }
 
+    console.debug("Validating listing: ", listing)
+
     /** @type {Array<string>} */
     const validations = [];
 
+    console.debug("Validating page")
     if (!isNone(listing.page) && !isNumber(listing.page)) {
         validations.push("page");
     }
+    console.debug("Validating limit")
     if (!isNone(listing.limit) && !isNumber(listing.limit)) {
         validations.push("limit");
     }
@@ -85,27 +95,36 @@ function validateFilter(filter) {
         return [];
     }
 
+    console.debug("Validating filter: ", filter)
+
     /** @type {Array<string>} */
     const validations = [];
 
+    console.debug("Validating id")
     if (!isNone(filter.id) && !validateFilterNumber(filter.id)) {
         validations.push("id");
     }
+    console.debug("Validating title")
     if (!isNone(filter.title) && !validateFilterString(filter.title)) {
         validations.push("title");
     }
+    console.debug("Validating episodes")
     if (!isNone(filter.episodes) && !validateFilterNumber(filter.episodes)) {
         validations.push("episodes");
     }
+    console.debug("Validating score")
     if (!isNone(filter.score) && !validateFilterNumber(filter.score)) {
         validations.push("score");
     }
+    console.debug("Validating status")
     if (!isNone(filter.status) && !validateFilterString(filter.status)) {
         validations.push("status");
     }
+    console.debug("Validating type")
     if (!isNone(filter.genres) && !validateFilterString(filter.genres)) {
         validations.push("genres");
     }
+    console.debug("Validating type")
     if (!isNone(filter.year) && !validateFilterString(filter.year)) {
         validations.push("year");
     }
