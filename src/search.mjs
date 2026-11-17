@@ -3,6 +3,7 @@ import {Data, Result, Query, FilterByField} from "./types.mjs";
 /** @import { Field, FilterNumber, FilterString } from "./types.mjs" */
 import {validateQuery} from "./validation.mjs";
 import {ValidationError} from "./errors.mjs";
+import {DEFAULT_LIMIT, DEFAULT_PAGE} from "./constants.mjs";
 
 const FIELD_NAMES = Object.keys(new Data());
 /** @type {Map<string, Array.<Data>>} */
@@ -33,19 +34,18 @@ export function search(list, query = {}) {
         cacheListByQuery.set(queryJson, filtered);
     }
 
-    let listing;
-    if (query.listing?.limit && query.listing?.page) {
-        const startIndex = query.listing.limit * (query.listing.page - 1);
-        const endIndex = startIndex + query.listing.limit;
-        listing = filtered.slice(startIndex, endIndex);
-    }
+    const limit = query.listing?.limit ?? DEFAULT_LIMIT;
+    const page = query.listing?.page ?? DEFAULT_PAGE;
+    const startIndex = limit * (page - 1);
+    const endIndex = startIndex + limit;
+    const listing = filtered.slice(startIndex, endIndex);
 
     return {
-        data: listing ?? filtered,
+        data: listing,
         total: filtered.length,
         page: query.listing?.page ?? null,
         limit: query.listing?.limit ?? null,
-        totalPages: query.listing?.limit ? Math.ceil(filtered.length / query.listing.limit) : null,
+        totalPages: query.listing?.limit ? Math.ceil(filtered.length / limit) : null,
     };
 }
 

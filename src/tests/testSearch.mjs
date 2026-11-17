@@ -20,16 +20,51 @@ export function testSearch() {
         return list.map(item => item.id).toSorted((a, b) => a - b);
     }
 
-    testCase("Title substring", () => mapDataList(search(list, { filter: { title: "s" } }).data), [24, 25, 27, 28, 30, 31]);
-    testCase("Title specific", () => mapDataList(search(list, { filter: { title: "spirited away" } }).data), [24]);
-    testCase("Score specific", () => mapDataList(search(list, { filter: { score: 8.93 } }).data), [27]);
-    testCase("Score specific", () => mapDataList(search(list, { filter: { score: 9 } }).data), []);
-    testCase("Score min", () => mapDataList(search(list, { filter: { score: { min: 8.9 } } }).data), [27, 30]);
-    testCase("Score array", () => mapDataList(search(list, { filter: { score: [9] } }).data), []);
-    testCase("Genres array",() => mapDataList(search(list, { filter: { genres: ["action", "fantasy"] } }).data), [25, 28, 30, 31]);
-    testCase("Genres substring",() => mapDataList(search(list, { filter: { genres: "sci" } }).data), [28]);
-    testCase("Episodes min max",() => mapDataList(search(list, { filter: { episodes: { min: 12, max: 30 } } }).data), [29, 30, 31]);
-    testCase("Genres AND",() => mapDataList(search(list, { filter: { genres: { type: "AND", values: ["action", "fantasy"] } } }).data), [25, 31]);
-    testCase("Genres OR",() => mapDataList(search(list, { filter: { genres: { type: "OR", values: ["action", "fantasy"] } } }).data), [25, 28, 30, 31]);
+    testCase("Title substring",
+        () => mapDataList(search(list, { filter: { title: "s" }, listing: { limit: list.length } }).data),
+        [24, 25, 27, 28, 30, 31]
+    );
+    testCase("Title specific",
+        () => mapDataList(search(list,
+            { filter: { title: "spirited away" }, listing: { limit: list.length }  }).data),
+        [24]
+    );
+    testCase("Score specific",
+        () => mapDataList(search(list, { filter: { score: 8.93 }, listing: { limit: list.length }  }).data),
+        [27]
+    );
+    testCase("Score specific",
+        () => mapDataList(search(list, { filter: { score: 9 }, listing: { limit: list.length }  }).data),
+        []
+    );
+    testCase("Score min",
+        () => mapDataList(search(list, { filter: { score: { min: 8.9 }, listing: { limit: list.length }  } }).data),
+        [27, 30]
+    );
+    testCase("Score array",
+        () => mapDataList(search(list, { filter: { score: [9] }, listing: { limit: list.length }  }).data),
+        []
+    );
+    testCase("Genres array",
+        () => mapDataList(search(list, { filter: { genres: ["action", "fantasy"] }, listing: { limit: list.length }  }).data),
+        [25, 28, 30, 31]
+    );
+    testCase("Genres substring",
+        () => mapDataList(search(list, { filter: { genres: "sci" }, listing: { limit: list.length }  }).data),
+        [28]
+    );
+    testCase("Episodes min max",() =>
+        mapDataList(search(list, { filter: { episodes: { min: 12, max: 30 }, listing: { limit: list.length }  } }).data),
+        [29, 30, 31]
+    );
+    testCase("Genres AND",() =>
+        mapDataList(search(list, { filter: { genres: { type: "AND", values: ["action", "fantasy"] }, listing: { limit: list.length }  } }).data),
+        [25, 31]
+    );
+    testCase("Genres OR",
+        () => mapDataList(search(list, { filter: { genres: { type: "OR", values: ["action", "fantasy"] } }, listing: { limit: list.length }  }).data),
+        [25, 28, 30, 31]
+    );
+
 }
 
