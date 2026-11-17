@@ -1,4 +1,4 @@
-import {Data, Summary, Query} from "./types.mjs";
+import {Data, Query, Summary} from "./types.mjs";
 
 /**
  * @param {Array<Data>} list - Data
