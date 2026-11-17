@@ -8,6 +8,10 @@ import {isDefinedString, isNone, isNumber, isOnlyObject} from "./helpers.mjs";
  * @returns {Array<Validation>}
  */
 export function validateQuery(query) {
+    if (isNone(query)) {
+        return [];
+    }
+
     /** @type {Array<Validation>} */
     const validations = [];
 
@@ -32,12 +36,12 @@ export function validateQuery(query) {
  * @param {Sort} sort
  */
 function validateSort(sort) {
+    if (isNone(sort)) {
+        return [];
+    }
+
     /** @type {Array<string>} */
     const validations = [];
-
-    if (isNone(sort)) {
-        return validations;
-    }
 
     if (!isNone(sort.by) && !isDefinedString(sort.by)) {
         validations.push("by");
@@ -54,12 +58,12 @@ function validateSort(sort) {
  * @param {Listing} listing
  */
 function validateListing(listing) {
+    if (isNone(listing)) {
+        return [];
+    }
+
     /** @type {Array<string>} */
     const validations = [];
-
-    if (isNone(listing)) {
-        return validations;
-    }
 
     if (!isNone(listing.page) && !isNumber(listing.page)) {
         validations.push("page");
@@ -77,12 +81,12 @@ function validateListing(listing) {
  * @returns {Array<string>}
  */
 function validateFilter(filter) {
+    if (isNone(filter)) {
+        return [];
+    }
+
     /** @type {Array<string>} */
     const validations = [];
-
-    if (isNone(filter)) {
-        return validations;
-    }
 
     if (!isNone(filter.id) && !validateFilterNumber(filter.id)) {
         validations.push("id");
