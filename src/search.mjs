@@ -1,6 +1,6 @@
 import {isObject, isSubstring} from "./helpers.mjs";
 import {Data, Result, Query, FilterByField} from "./types.mjs";
-/** @import { Field, FilterNumber, FilterString } from "./types.mjs" */
+/** @import { FieldValue, FieldArray, FilterNumber, FilterString } from "./types.mjs" */
 import {validateQuery} from "./validation.mjs";
 import {ValidationError} from "./errors.mjs";
 import {DEFAULT_LIMIT, DEFAULT_PAGE} from "./constants.mjs";
@@ -129,7 +129,7 @@ function satisfiesField(item, fieldName, filterByField) {
 /**
  * Whether item value satisfies filter
  *
- * @param {Field} fieldValue
+ * @param {FieldValue} fieldValue
  * @param {FilterNumber|FilterString} fieldFilter
  * @returns {boolean}
  */
@@ -146,7 +146,7 @@ function satisfiesFilterList(fieldValue, fieldFilter) {
 /**
  * Whether item value satisfies simple filter
  *
- * @param {Field} fieldValue
+ * @param {FieldValue} fieldValue
  * @param {FilterNumber|FilterString} fieldFilter
  * @returns {boolean}
  */
@@ -176,25 +176,23 @@ function satisfiesFilterSimple(fieldValue, fieldFilter) {
 /**
  * Whether item value satisfies complex filter
  *
- * @param {Field} fieldValues
+ * @param {FieldArray} fieldValues
  * @param {FilterNumber|FilterString} fieldFilter
  * @returns {boolean}
  */
 function satisfiesFilterComplex(fieldValues, fieldFilter) {
     if (isObject(fieldFilter) && fieldFilter.type && fieldFilter.values) {
         const type = fieldFilter.type.toLowerCase().trim();
-        const filters = fieldFilter.values.map(value => value.toLowerCase().trim());
-        const valuesFormatted = fieldValues.map(value => value.toLowerCase().trim());
 
         if (type === "and") {
-            const matches = filters.every(value => valuesFormatted.some(formatted => isSubstring(formatted, value)));
-            console.debug(`Using object AND filter: '${JSON.stringify(filters)}':'${JSON.stringify(valuesFormatted)}' => ${matches}`);
+            const matches = fieldFilter.values.every(fieldFilterValue => fieldValues.some(fieldValue => satisfiesFilterSimple(fieldValue, fieldFilterValue)));
+            console.debug(`Using object AND filter: '${JSON.stringify(fieldFilter.values)}':'${JSON.stringify(fieldValues)}' => ${matches}`);
 
             return matches;
         }
         else if (type === "or") {
-            const matches = filters.some(value => valuesFormatted.some(formatted => isSubstring(formatted, value)));
-            console.debug(`Using object OR filter: '${JSON.stringify(filters)}':'${JSON.stringify(valuesFormatted)}' => ${matches}`);
+            const matches = fieldFilter.values.some(fieldFilterValue => fieldValues.some(formatted => satisfiesFilterSimple(formatted, fieldFilterValue)));
+            console.debug(`Using object OR filter: '${JSON.stringify(fieldFilter.values)}':'${JSON.stringify(fieldValues)}' => ${matches}`);
 
             return matches;
         }

@@ -25,7 +25,8 @@ export class RawData {
 }
 
 /**
- * @typedef {number|string|Array.<string>|undefined} Field
+ * @typedef {Array.<string>|Array.<number>|undefined} FieldArray
+ * @typedef {number|string|undefined} FieldValue
  */
 
 export class Data {
