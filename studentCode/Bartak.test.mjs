@@ -30,7 +30,7 @@ testCase("[BUG 1] Cache poisoning: search(smallList, {}) returns cached 49-item 
     () => mapIds(search(smallList, { listing: { limit: 2, page: 1 } }).data),
     [24, 25]
 );
-testCase("[BUG 2] Number substring trap: { score: 9 } falsely matches 8.93 and 9.32 because \"8.93\".includes(\"9\")!",
+testCase("[BUG 2] Number substring trap: { score: 9 } falsely matches 8.93 and 9.32",
     () => mapIds(search(smallList, { filter: { score: 9 } }).data),
     []
 );

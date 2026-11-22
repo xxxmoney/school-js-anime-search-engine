@@ -26,7 +26,7 @@ testCase("[PASS] Title substring { title: \"s\" }",
     () => mapIds(search(smallList, { filter: { title: "s" } }).data),
     [24, 25, 27, 28, 30, 31]
 );
-testCase("[PASS] Exact score { score: 9 } (does not fall into substring trap)",
+testCase("[PASS] Exact score { score: 9 }",
     () => mapIds(search(smallList, { filter: { score: 9 } }).data),
     []
 );

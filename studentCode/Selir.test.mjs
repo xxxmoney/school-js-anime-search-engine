@@ -26,15 +26,15 @@ testCase("[PASS] Genres AND",
     () => mapIds(search(sanitized, { filter: { genres: { type: "AND", values: ["Action", "Fantasy"] } }, listing: { limit: 50 } }).data),
     [1, 14, 25, 31, 38, 42, 46, 48]
 );
-testCase("[BUG 1] Number substring trap: { score: 9 } matches 8.93 and 9.32 because \"8.93\".includes(\"9\")!",
+testCase("[BUG 1] Number substring trap: { score: 9 } matches 8.93 and 9.32",
     () => mapIds(search(smallList, { filter: { score: 9 } }).data),
     []
 );
-testCase("[BUG 2] Number substring trap: { episodes: 1 } matches 10, 12, 28? (10 and 12 contain digit \"1\"!)",
+testCase("[BUG 2] Number substring trap: { episodes: 1 } matches 10, 12, 28?",
     () => mapIds(search(smallList, { filter: { episodes: 1 } }).data),
     [24, 25, 26, 27]
 );
-testCase("[BUG 3] Sort without specifying order defaults to DESC instead of ASC (because undefined !== \"asc\")",
+testCase("[BUG 3] Sort without specifying order defaults to DESC instead of ASC",
     () => search(smallList, { sort: { by: "id" } }).data.map(a => a.id),
     [24, 25, 26, 27, 28, 29, 30, 31]
 );

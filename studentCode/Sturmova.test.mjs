@@ -26,15 +26,15 @@ testCase("[PASS] Score min 9 (only 5 results, so default limit: 5 doesn't cut it
     () => mapIds(search(sanitized, { filter: { score: { min: 9.0 } } }).data),
     [1, 8, 14, 15, 30]
 );
-testCase("[BUG 1] Wrong pagination path: reads query.limit instead of query.listing.limit (cuts 6 watching anime down to 5!)",
+testCase("[BUG 1] Wrong pagination path: reads query.limit instead of query.listing.limit",
     () => mapIds(search(sanitized, { filter: { status: "watching" }, listing: { limit: 50, page: 1 } }).data),
     [3, 10, 13, 32, 45, 46]
 );
-testCase("[BUG 2] Missing title filter: { filter: { title: \"Spirited Away\" } } is completely ignored!",
+testCase("[BUG 2] Missing title filter: { filter: { title: \"Spirited Away\" } }",
     () => mapIds(search(smallList, { filter: { title: "Spirited Away" } }).data),
     [24]
 );
-testCase("[BUG 3] summarize(list, query) completely ignores query parameter!",
+testCase("[BUG 3] summarize(list, query) completely ignores query",
     () => summarize(sanitized, { filter: { genres: "Racing" } }).totalAnime,
     3
 );

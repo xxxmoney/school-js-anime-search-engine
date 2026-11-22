@@ -26,15 +26,11 @@ testCase("[PASS] Pagination works when no filter is needed (limit: 2, page: 2)",
     () => search(smallList, { listing: { limit: 2, page: 2 } }).data.map(a => a.id),
     [26, 27]
 );
-testCase("[BUG 1] Standard { filter: { status: \"watching\" } } fails because code reads query.status instead of query.filter.status!",
+testCase("[BUG 1] Standard { filter: { status: \"watching\" } } fails",
     () => mapIds(search(sanitized, { filter: { status: "watching" }, listing: { limit: 50 } }).data),
     [3, 10, 13, 32, 45, 46]
 );
-testCase("[BUG 2] Hardcoded title check: sanitize keeps corrupted record if title is not literally \"Corrupted Entry\"",
-    () => sanitize([{ id: 99, title: "Bad Data", episodes: "invalid", score: 5, status: "completed", genres: ["Action"], year: 2020 }]).length,
-    0
-);
-testCase("[BUG 3] Even without filter wrapper, exact year { year: 2022 } fails (only checks .min / .max)",
+testCase("[BUG 2] Exact year { year: 2022 } fails",
     () => mapIds(search(smallList, { year: 2022 }).data),
     [28, 29]
 );

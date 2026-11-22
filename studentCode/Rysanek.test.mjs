@@ -26,15 +26,15 @@ testCase("[PASS] Title substring { title: \"naruto\" }",
     () => mapIds(search(sanitized, { filter: { title: "naruto" } }).data),
     [9, 10]
 );
-testCase("[BUG 1] Exact number filter ignored: { year: 2022 } checks (2022).min and returns ALL completed anime!",
+testCase("[BUG 1] Exact number filter ignored: { year: 2022 }",
     () => mapIds(search(sanitized, { filter: { status: "completed", year: 2022 }, listing: { limit: 50 } }).data),
     [6, 28, 29]
 );
-testCase("[BUG 2] Exact score filter ignored: { score: 8.93 } returns all 8 items instead of [27]",
+testCase("[BUG 2] Exact score filter ignored: { score: 8.93 }",
     () => mapIds(search(smallList, { filter: { score: 8.93 } }).data),
     [27]
 );
-testCase("[BUG 3] Cache poisoning: search(smallList, {}) returns cached 49-item list instead of smallList!",
+testCase("[BUG 3] Cache poisoning: search(smallList, {})",
     () => mapIds(search(smallList, { listing: { limit: 2, page: 1 } }).data),
     [24, 25]
 );

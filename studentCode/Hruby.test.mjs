@@ -22,7 +22,7 @@ function mapIds(list) {
     return list.map(item => item.id).toSorted((a, b) => a - b);
 }
 
-testCase("[PASS] Manual Bubble Sort works! (sort by score desc, top 3)",
+testCase("[PASS] Manual Bubble Sort works!",
     () => search(smallList, { sort: { by: "score", order: "desc" }, listing: { limit: 3, page: 1 } }).data.map(a => a.id),
     [30, 27, 26]
 );

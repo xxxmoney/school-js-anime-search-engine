@@ -30,11 +30,11 @@ testCase("[PASS] Exact score { score: 9 }",
     () => mapIds(search(smallList, { filter: { score: 9 } }).data),
     []
 );
-testCase("[BUG 1] sanitize uses .map() without .filter() — Corrupted Entry (ID 50) stays in array!",
+testCase("[BUG 1] sanitize uses .map() without .filter() — Corrupted Entry (ID 50) stays in array",
     () => sanitized.some(a => a.id === 50),
     false
 );
-testCase("[BUG 2] Sort by string field other than title (e.g. status) does string - string = NaN",
+testCase("[BUG 2] Sort by string field other than title (e.g. status) doesn't work",
     () => search([
         { id: 1, title: "A", status: "watching", score: 8, episodes: 1, genres: [], year: 2020 },
         { id: 2, title: "B", status: "completed", score: 8, episodes: 1, genres: [], year: 2020 }

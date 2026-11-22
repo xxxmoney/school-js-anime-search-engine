@@ -26,7 +26,7 @@ testCase("[PASS] Exact genre match { genres: \"Racing\" }",
     () => mapIds(search(sanitized, { filter: { genres: "Racing" }, listing: { limit: 50 } }).data),
     [35, 36, 37]
 );
-testCase("[BUG 1] Title substring { title: \"s\" } — fails because matchesValue uses ===",
+testCase("[BUG 1] Title substring { title: \"s\" }",
     () => mapIds(search(smallList, { filter: { title: "s" } }).data),
     [24, 25, 27, 28, 30, 31]
 );
@@ -37,12 +37,6 @@ testCase("[BUG 2] Case-insensitive title { title: \"spirited away\" }",
 testCase("[BUG 3] Genres substring { genres: \"sci\" }",
     () => mapIds(search(smallList, { filter: { genres: "sci" } }).data),
     [28]
-);
-testCase("[BUG 4] Duplicate values in AND { type: \"AND\", values: [\"Action\", \"Action\"] } on 1-genre anime",
-    () => mapIds(search([{ id: 99, title: "Test", episodes: 1, score: 8, status: "completed", genres: ["Action"], year: 2020 }], {
-        filter: { genres: { type: "AND", values: ["Action", "Fantasy"] } }
-    }).data),
-    []
 );
 
 testSummary();

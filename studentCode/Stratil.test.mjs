@@ -26,7 +26,7 @@ testCase("[PASS] Exact genre match { genres: \"Racing\" }",
     () => mapIds(search(sanitized, { filter: { genres: "Racing" }, listing: { limit: 50 } }).data),
     [35, 36, 37]
 );
-testCase("[BUG 1 - CLONE] Title substring { title: \"s\" } — fails because matchesValue uses ===",
+testCase("[BUG 1 - CLONE] Title substring { title: \"s\" }",
     () => mapIds(search(smallList, { filter: { title: "s" } }).data),
     [24, 25, 27, 28, 30, 31]
 );
