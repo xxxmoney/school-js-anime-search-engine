@@ -1,4 +1,4 @@
-import {isNone, isObject, isSubstring} from "./helpers.mjs";
+import {isObject, isSubstring} from "./helpers.mjs";
 import {Data, Result, Query, FilterByField} from "./types.mjs";
 /** @import { FieldValue, FieldArray, FilterNumber, FilterString } from "./types.mjs" */
 import {validateQuery} from "./validation.mjs";
@@ -6,7 +6,12 @@ import {ValidationError} from "./errors.mjs";
 import {DEFAULT_LIMIT, DEFAULT_PAGE} from "./constants.mjs";
 
 const FIELD_NAMES = Object.keys(new Data());
-/** @type {WeakMap<Array.<Data>, Map<string, Array.<Data>>>} */
+/**
+ * Filtered data is cached by serialized filter
+ * Which are then also cached by data list reference - in cases different lists are used - as not to poison the cache
+ *
+ * @type {WeakMap<Array.<Data>, Map<string, Array.<Data>>>}
+ * */
 const cachesByQueryByDataList = new WeakMap();
 
 /**
