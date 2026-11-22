@@ -1,4 +1,4 @@
-import {isObject, isSubstring} from "./helpers.mjs";
+import {isNone, isObject, isSubstring} from "./helpers.mjs";
 import {Data, Result, Query, FilterByField} from "./types.mjs";
 /** @import { FieldValue, FieldArray, FilterNumber, FilterString } from "./types.mjs" */
 import {validateQuery} from "./validation.mjs";
@@ -6,8 +6,8 @@ import {ValidationError} from "./errors.mjs";
 import {DEFAULT_LIMIT, DEFAULT_PAGE} from "./constants.mjs";
 
 const FIELD_NAMES = Object.keys(new Data());
-/** @type {Map<string, Array.<Data>>} */
-const cacheListByQuery = new Map();
+/** @type {WeakMap<Array.<Data>, Map<string, Array.<Data>>>} */
+const cachesByQueryByDataList = new WeakMap();
 
 /**
  * Searches data against query object with caching - filtering, sorting, pagination
@@ -24,14 +24,19 @@ export function search(list, query = {}) {
 
     const queryJson = JSON.stringify(query).toLowerCase().trim();
 
+    if (!cachesByQueryByDataList.has(list)) {
+        cachesByQueryByDataList.set(list, new Map());
+    }
+
     let filtered;
-    if (cacheListByQuery.has(queryJson)) {
+    const cacheByQuery = cachesByQueryByDataList.get(list);
+    if (cacheByQuery.has(queryJson)) {
         console.debug(`Using cache for query: '${queryJson}'`);
-        filtered = cacheListByQuery.get(queryJson);
+        filtered = cacheByQuery.get(queryJson);
     } else {
         console.debug(`Filtering list for query: '${queryJson}'`);
         filtered = filterList(list, query);
-        cacheListByQuery.set(queryJson, filtered);
+        cacheByQuery.set(queryJson, filtered);
     }
 
     const limit = query.listing?.limit ?? DEFAULT_LIMIT;
