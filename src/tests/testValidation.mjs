@@ -1,5 +1,5 @@
 import {testCase} from "./utils.mjs";
-import {validateQuery} from "../validation.mjs";
+import {validateQuery} from "./tunnel.mjs";
 
 export function testValidateQueryFilter() {
     console.debug = () => {}; // Disable debug log

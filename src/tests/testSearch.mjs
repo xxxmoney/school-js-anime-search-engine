@@ -1,5 +1,5 @@
 import {testCase} from "./utils.mjs";
-import {search} from "../search.mjs";
+import {search} from "./tunnel.mjs";
 
 export function testSearch() {
     console.debug = () => {}; // Disable debug log

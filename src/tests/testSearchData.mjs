@@ -1,7 +1,6 @@
 import {testCase} from "./utils.mjs";
-import {search} from "../search.mjs";
+import {search, sanitize} from "./tunnel.mjs";
 import {data} from "../data.mjs";
-import {sanitize} from "../sanitize.mjs";
 
 export function testSearchData() {
     console.debug = () => {}; // Disable debug log
