@@ -129,16 +129,24 @@ export class Result {
 export class Summary {
     /** @type {number} */
     total;
+    /** @type {SummaryFields} */
+    scores;
+    /** @type {SummaryFields} */
+    statuses;
+    /** @type {SummaryFields} */
+    years;
+}
+
+export class SummaryField {
+    /** @type {string|number} */
+    value;
     /** @type {number} */
-    averageScore;
-    /** @type {number} */
-    averageEpisodes;
-    /** @type {string} */
-    mostStatus;
-    /** @type {string} */
-    leastStatus;
-    /** @type {number} */
-    minYear;
-    /** @type {number} */
-    maxYear;
+    count;
+}
+
+export class SummaryFields {
+    /** @type {SummaryField} */
+    min;
+    /** @type {SummaryField} */
+    max;
 }
