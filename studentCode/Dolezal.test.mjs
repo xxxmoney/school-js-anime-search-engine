@@ -22,12 +22,12 @@ function mapIds(list) {
     return (list || []).map(item => item.id).toSorted((a, b) => a - b);
 }
 
-testCase("[PASS] Title substring { title: \"s\" }",
+testCase("[PASS] Title substring { title: 's' }",
     () => mapIds(search(smallList, { filter: { title: "s" } }).data),
     [24, 25, 27, 28, 30, 31]
 );
 
-testCase("[PASS] Exact score { score: 9 } (fixed Selir's number substring trap via typeof value === \"number\")",
+testCase("[PASS] Exact score { score: 9 } (fixed Selir's number substring trap via typeof value === 'number')",
     () => mapIds(search(smallList, { filter: { score: 9 } }).data),
     []
 );

@@ -22,23 +22,23 @@ function mapIds(list) {
     return list.map(item => item.id).toSorted((a, b) => a - b);
 }
 
-testCase("[PASS] Exact genre match { genres: \"Racing\" }",
+testCase("[PASS] Exact genre match { genres: 'Racing' }",
     () => mapIds(search(sanitized, { filter: { genres: "Racing" }, listing: { limit: 50 } }).data),
     [35, 36, 37]
 );
-testCase("[BUG 1 - CLONE] Title substring { title: \"s\" }",
+testCase("[BUG 1 - CLONE] Title substring { title: 's' }",
     () => mapIds(search(smallList, { filter: { title: "s" } }).data),
     [24, 25, 27, 28, 30, 31]
 );
-testCase("[BUG 2 - CLONE] Case-insensitive title { title: \"spirited away\" }",
+testCase("[BUG 2 - CLONE] Case-insensitive title { title: 'spirited away' }",
     () => mapIds(search(smallList, { filter: { title: "spirited away" } }).data),
     [24]
 );
-testCase("[BUG 3 - CLONE] Genres substring { genres: \"sci\" }",
+testCase("[BUG 3 - CLONE] Genres substring { genres: 'sci' }",
     () => mapIds(search(smallList, { filter: { genres: "sci" } }).data),
     [28]
 );
-testCase("[BUG 4 - CLONE] Case-insensitive genres array [\"action\", \"fantasy\"]",
+testCase("[BUG 4 - CLONE] Case-insensitive genres array ['action', 'fantasy']",
     () => mapIds(search(smallList, { filter: { genres: ["action", "fantasy"] } }).data),
     [25, 28, 30, 31]
 );

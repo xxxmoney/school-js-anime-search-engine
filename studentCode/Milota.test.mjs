@@ -22,7 +22,7 @@ function mapIds(list) {
     return (list || []).map(item => item.id).toSorted((a, b) => a - b);
 }
 
-testCase("[PASS] Title substring { title: \"s\" }",
+testCase("[PASS] Title substring { title: 's' }",
     () => mapIds(search(smallList, { filter: { title: "s" } }).data),
     [24, 25, 27, 28, 30, 31]
 );
@@ -37,7 +37,7 @@ testCase("[BUG 2] Exact score { score: 8.93 } falls into {min, max} else-branch 
     [27]
 );
 
-testCase("[BUG 3] Case-sensitive animeValue.includes(allowedValue): lowercase [\"action\", \"fantasy\"] returns []!",
+testCase("[BUG 3] Case-sensitive animeValue.includes(allowedValue): lowercase ['action', 'fantasy'] returns []!",
     () => mapIds(search(smallList, { filter: { genres: ["action", "fantasy"] } }).data),
     [25, 28, 30, 31]
 );

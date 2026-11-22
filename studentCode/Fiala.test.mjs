@@ -22,7 +22,7 @@ function mapIds(list) {
     return list.map(item => item.id).toSorted((a, b) => a - b);
 }
 
-testCase("[PASS] Title substring { title: \"s\" }",
+testCase("[PASS] Title substring { title: 's' }",
     () => mapIds(search(smallList, { filter: { title: "s" } }).data),
     [24, 25, 27, 28, 30, 31]
 );

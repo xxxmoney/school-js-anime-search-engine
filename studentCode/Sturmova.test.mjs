@@ -30,7 +30,7 @@ testCase("[BUG 1] Wrong pagination path: reads query.limit instead of query.list
     () => mapIds(search(sanitized, { filter: { status: "watching" }, listing: { limit: 50, page: 1 } }).data),
     [3, 10, 13, 32, 45, 46]
 );
-testCase("[BUG 2] Missing title filter: { filter: { title: \"Spirited Away\" } }",
+testCase("[BUG 2] Missing title filter: { filter: { title: 'Spirited Away' } }",
     () => mapIds(search(smallList, { filter: { title: "Spirited Away" } }).data),
     [24]
 );

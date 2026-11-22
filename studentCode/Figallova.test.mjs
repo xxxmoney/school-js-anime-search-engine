@@ -26,15 +26,15 @@ testCase("[BUG 1] sanitize should remove Corrupted Entry (ID 50)",
     () => sanitized.some(a => a.id === 50),
     false
 );
-testCase("[BUG 2] sanitize should convert string id \"5\" to number 5",
+testCase("[BUG 2] sanitize should convert string id '5' to number 5",
     () => typeof sanitized.find(a => a.title === "Bleach")?.id,
     "number"
 );
-testCase("[BUG 3] Filter by primitive genre string { genres: \"Racing\" }",
+testCase("[BUG 3] Filter by primitive genre string { genres: 'Racing' }",
     () => mapIds(search(sanitized, { filter: { genres: "Racing" }, listing: { limit: 50 } }).data),
     [35, 36, 37]
 );
-testCase("[BUG 4] Filter by year { status: \"completed\", year: 2022 }",
+testCase("[BUG 4] Filter by year { status: 'completed', year: 2022 }",
     () => mapIds(search(sanitized, { filter: { status: "completed", year: 2022 }, listing: { limit: 50 } }).data),
     [6, 28, 29]
 );
