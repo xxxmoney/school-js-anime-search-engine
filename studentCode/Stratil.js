@@ -95,7 +95,7 @@ if (anime.score === null || anime.year === null ||
 
 const cleanAnimeData = sanitize(rawAnimeData);
 
-console.log(cleanAnimeData);
+console.debug(cleanAnimeData);
 
 
 // [BUG] exact === (no substring / lowercase)
@@ -217,7 +217,7 @@ let count = 0;
     const totalPages = Math.ceil(total / limit);
     const start = (page - 1) * limit;
 
-    console.log("Pocet vysledku:", total);
+    console.debug("Pocet vysledku:", total);
 
     return {
         data: results.slice(start, start + limit),
@@ -292,38 +292,38 @@ function showIds(query) {
         listing: { limit: cleanAnimeData.length, page: 1 }
     });
 
-    console.log(result.data.map(function(anime) {
+    console.debug(result.data.map(function(anime) {
         return anime.id;
     }));
 }
 
 
-console.log("TEST 1 - Status watching");
+console.debug("TEST 1 - Status watching");
 showIds({
     filter: { status: "watching" }
 });
 
-console.log("TEST 2 - Score minimalne 9");
+console.debug("TEST 2 - Score minimalne 9");
 showIds({
     filter: { score: { min: 9.0 } }
 });
 
-console.log("TEST 3 - Status completed a rok 2022");
+console.debug("TEST 3 - Status completed a rok 2022");
 showIds({
     filter: { status: "completed", year: 2022 }
 });
 
-console.log("TEST 4 - Zanr Racing");
+console.debug("TEST 4 - Zanr Racing");
 showIds({
     filter: { genres: "Racing" }
 });
 
-console.log("TEST 5 - Vice statusu");
+console.debug("TEST 5 - Vice statusu");
 showIds({
     filter: { status: ["watching", "dropped"] }
 });
 
-console.log("TEST 6 - Zanry AND");
+console.debug("TEST 6 - Zanry AND");
 showIds({
     filter: {
         genres: {
@@ -333,7 +333,7 @@ showIds({
     }
 });
 
-console.log("TEST 7 - Zanry OR");
+console.debug("TEST 7 - Zanry OR");
 showIds({
     filter: {
         genres: {
@@ -343,21 +343,21 @@ showIds({
     }
 });
 
-console.log("TEST 8 - Razeni podle score");
-console.log(search(cleanAnimeData, {
+console.debug("TEST 8 - Razeni podle score");
+console.debug(search(cleanAnimeData, {
     sort: { by: "score", order: "desc" }
 }));
 
-console.log("TEST 9 - Strankovani");
-console.log(search(cleanAnimeData, {
+console.debug("TEST 9 - Strankovani");
+console.debug(search(cleanAnimeData, {
     listing: { limit: 5, page: 2 }
 }));
 
-console.log("TEST 10 - Statistiky");
-console.log(summarize(cleanAnimeData));
+console.debug("TEST 10 - Statistiky");
+console.debug(summarize(cleanAnimeData));
 
-console.log("TEST 11 - Statistiky Naruto");
-console.log(summarize(cleanAnimeData, {
+console.debug("TEST 11 - Statistiky Naruto");
+console.debug(summarize(cleanAnimeData, {
     filter: { title: "Naruto" }
 }));
 

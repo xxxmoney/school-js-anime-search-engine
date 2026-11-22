@@ -79,7 +79,7 @@ function sanitize(rawList) {
     });
   }
 
-  console.log("sanitize: zůstalo", result.length, "z", rawList.length);
+  console.debug("sanitize: zůstalo", result.length, "z", rawList.length);
   return result;
 }
 
@@ -88,7 +88,7 @@ function filterList(list, filter) {
 const key = JSON.stringify(filter);
 
   if (cache[key]) {
-    console.log("cache: výsledek vzat z cache");
+    console.debug("cache: výsledek vzat z cache");
     return cache[key];
   }
 
@@ -116,7 +116,7 @@ const texts = Array.isArray(cond) ? cond : typeof cond === "string" ? [cond] : c
   });
 
   cache[key] = found;
-  console.log("cache: výsledek uložen");
+  console.debug("cache: výsledek uložen");
   return found;
 }
 
@@ -184,7 +184,7 @@ function summarize(list, query = {}) {
 }
 
 function test(name, condition) {
-  console.log(condition ? "OK    " : "CHYBA ", name);
+  console.debug(condition ? "OK    " : "CHYBA ", name);
 }
 
 const clean = sanitize(rawAnimeData);
@@ -211,9 +211,9 @@ test("search nic nenalezeno", search(clean, { filter: { title: "xyz" } }).total 
 test("cache vrací stejný výsledek", filterList(clean, { year: { min: 2020 } }) === filterList(clean, { year: { min: 2020 } }));
 
 const summary = summarize(clean, { filter: { status: "completed" } });
-console.log(summary);
+console.debug(summary);
 test("summarize count", summary.count === 37);
 test("summarize bestAnime", summary.bestAnime === "Frieren: Beyond Journey's End");
-console.log(summarize(clean));
+console.debug(summarize(clean));
 
 export { sanitize, search, summarize };

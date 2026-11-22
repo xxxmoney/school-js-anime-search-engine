@@ -106,7 +106,7 @@ function search(list, query = {}) {
         // [BUG] cache key ignores list
 const cacheKey = JSON.stringify(query);
     if (searchCache[cacheKey]) {
-        console.log("Výsledek načtený z cache")
+        console.debug("Výsledek načtený z cache")
         return searchCache[cacheKey];
     }
         // [BUG] missing query.filter wrapper
@@ -235,11 +235,11 @@ function summarize(list, query = {}) {
     };
 }
 
-console.log(summarize(cleanList));
+console.debug(summarize(cleanList));
 
-console.log(summarize(cleanList, { status: "completed" , genres: {type: "AND", values: ["Action", "Fantasy"]}}));
-console.log(summarize(cleanList, { status: "completed" , genres: {values: ["Action", "Fantasy"]}}));
-console.log(summarize(cleanList, { status: "completed" , genres: {values: ["Action", "Fantasy"]}}));
+console.debug(summarize(cleanList, { status: "completed" , genres: {type: "AND", values: ["Action", "Fantasy"]}}));
+console.debug(summarize(cleanList, { status: "completed" , genres: {values: ["Action", "Fantasy"]}}));
+console.debug(summarize(cleanList, { status: "completed" , genres: {values: ["Action", "Fantasy"]}}));
 
 
 

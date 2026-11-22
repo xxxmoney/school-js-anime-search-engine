@@ -104,7 +104,7 @@ if (cleanStatus === "unknown" || cleanScore < 0 || isNaN(cleanEpisodes)) {
 }
 
 let vysledek = sanitize(rawAnimeData);
-console.log(vysledek);
+console.debug(vysledek);
 
 
 

@@ -167,10 +167,10 @@ maxScore: Math.max(...scores),
 }
 
 const cleanAnimeData = sanitize(rawAnimeData);
-console.log(`Vyčištěno: ${cleanAnimeData.length} z ${rawAnimeData.length} záznamů.`);
+console.debug(`Vyčištěno: ${cleanAnimeData.length} z ${rawAnimeData.length} záznamů.`);
 
 const t1 = search(cleanAnimeData);
-console.log({
+console.debug({
   total: t1.total,
   page: t1.page,
   limit: t1.limit,
@@ -189,15 +189,15 @@ const t2 = search(cleanAnimeData, {
   sort: { by: "score", order: "desc" },
   listing: { limit: 3, page: 1 }
 });
-console.log("Search:", t2);
+console.debug("Search:", t2);
 const t3 = search(cleanAnimeData, {
   filter: { title: { type: "OR", values: ["Naruto", "Mushoku Tensei"] } },
   sort: { by: "title", order: "asc" }
 });
-console.log(" OR filtr + sort podle názvu:", t3.data.map(a => a.title));
+console.debug(" OR filtr + sort podle názvu:", t3.data.map(a => a.title));
 
-console.log("Summarize (vše):", summarize(cleanAnimeData));
-console.log("Summarize (Sports):", summarize(cleanAnimeData, { filter: { genres: "Sports" } }));
+console.debug("Summarize (vše):", summarize(cleanAnimeData));
+console.debug("Summarize (Sports):", summarize(cleanAnimeData, { filter: { genres: "Sports" } }));
 
 
 
@@ -215,7 +215,7 @@ const queries = [
 
 queries.forEach((q, i) => {
   const ids = search(clean, q).data.map(a => a.id);
-  console.log(`Test ${i + 1}:`, ids);
+  console.debug(`Test ${i + 1}:`, ids);
 });
 
 export { sanitize, search, summarize };

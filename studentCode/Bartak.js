@@ -71,7 +71,7 @@ function sanitize(rawList) {
     }));
 
     const valid = cleaned.filter(item => statuses.includes(item.status));
-    console.log("sanitize:", rawList.length, "->", valid.length);
+    console.debug("sanitize:", rawList.length, "->", valid.length);
     return valid;
 }
 
@@ -161,23 +161,23 @@ function summarize(list, query = {}) {
 
 const animeList = sanitize(rawAnimeData);
 
-console.log(search(animeList, {
+console.debug(search(animeList, {
     filter: { status: ["completed", "watching"], genres: { type: "AND", values: ["Action", "Fantasy"] }, score: { min: 8 } },
     sort: { by: "year", order: "asc" },
     listing: { limit: 3, page: 1 }
 }));
-console.log(summarize(animeList, { filter: { genres: "Sports" } }));
-console.log(summarize(animeList));
+console.debug(summarize(animeList, { filter: { genres: "Sports" } }));
+console.debug(summarize(animeList));
 
 function test(name, actual, expected) {
     if (actual === expected) {
-        console.log("OK    ", name);
+        console.debug("OK    ", name);
     } else {
         console.error("CHYBA ", name, "- čekal jsem", expected, "a dostal", actual);
     }
 }
 
-console.log("--- testy ---");
+console.debug("--- testy ---");
 const originalDebug = console.debug;
 console.debug = () => {};
 test("sanitize vyřadí poškozený záznam", animeList.length, 49);

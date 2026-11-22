@@ -89,7 +89,7 @@ function sanitize(rawList) {
     }
   }
 
-  console.log(`sanitize: ${rawList.length} záznamů na vstupu, ${result.length} po očištění`);
+  console.debug(`sanitize: ${rawList.length} záznamů na vstupu, ${result.length} po očištění`);
   return result;
 }
 
@@ -172,7 +172,7 @@ function search(list, query = {}) {
   const sorted = sort.by ? sortList(found, sort.by, sort.order) : found;
   const start = (page - 1) * limit;
 
-  console.log(`search: nalezeno ${found.length}, stránka ${page}`);
+  console.debug(`search: nalezeno ${found.length}, stránka ${page}`);
 
   return {
     data: sorted.slice(start, start + limit),
@@ -221,43 +221,43 @@ function summarize(list, query = {}) {
   };
 }
 
-console.log("status dropped:", search(animeData, { filter: { status: "dropped" }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [5, 12, 34, 37, 43]");
+console.debug("status dropped:", search(animeData, { filter: { status: "dropped" }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [5, 12, 34, 37, 43]");
 
-console.log("score 8.7 až 9.0:", search(animeData, { filter: { score: { min: 8.7, max: 9.0 } }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [1, 3, 16, 17, 19, 24, 26, 27, 29]");
+console.debug("score 8.7 až 9.0:", search(animeData, { filter: { score: { min: 8.7, max: 9.0 } }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [1, 3, 16, 17, 19, 24, 26, 27, 29]");
 
-console.log("rok 2020 a novější:", search(animeData, { filter: { year: { min: 2020 } }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [6, 11, 28, 29, 30, 31, 32, 39, 45]");
+console.debug("rok 2020 a novější:", search(animeData, { filter: { year: { min: 2020 } }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [6, 11, 28, 29, 30, 31, 32, 39, 45]");
 
-console.log("aspoň 100 epizod:", search(animeData, { filter: { episodes: { min: 100 } }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [3, 5, 9, 10, 13, 14, 46]");
+console.debug("aspoň 100 epizod:", search(animeData, { filter: { episodes: { min: 100 } }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [3, 5, 9, 10, 13, 14, 46]");
 
-console.log("žánr Sports:", search(animeData, { filter: { genres: "Sports" }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [32, 33, 34]");
+console.debug("žánr Sports:", search(animeData, { filter: { genres: "Sports" }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [32, 33, 34]");
 
-console.log("žánry Comedy AND Romance:", search(animeData, { filter: { genres: { type: "AND", values: ["Comedy", "Romance"] } }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [43, 44]");
+console.debug("žánry Comedy AND Romance:", search(animeData, { filter: { genres: { type: "AND", values: ["Comedy", "Romance"] } }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [43, 44]");
 
-console.log("žánry Horror OR Mystery:", search(animeData, { filter: { genres: { type: "OR", values: ["Horror", "Mystery"] } }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [2, 12, 48]");
+console.debug("žánry Horror OR Mystery:", search(animeData, { filter: { genres: { type: "OR", values: ["Horror", "Mystery"] } }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [2, 12, 48]");
 
-console.log("název obsahuje one:", search(animeData, { filter: { title: "one" }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [3, 21, 49]");
+console.debug("název obsahuje one:", search(animeData, { filter: { title: "one" }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [3, 21, 49]");
 
-console.log("složitý filtr:", search(animeData, { filter: { status: ["completed", "dropped"], genres: { type: "AND", values: ["Action", "Supernatural"] }, score: { min: 8 }, year: { min: 2015 } }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [4, 11, 20]");
+console.debug("složitý filtr:", search(animeData, { filter: { status: ["completed", "dropped"], genres: { type: "AND", values: ["Action", "Supernatural"] }, score: { min: 8 }, year: { min: 2015 } }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [4, 11, 20]");
 
-console.log("řazení podle roku od nejstaršího:", search(animeData, { sort: { by: "year", order: "asc" }, listing: { limit: 3 } }).data.map(anime => anime.id));
-console.log("čekám: [18, 25, 48]");
+console.debug("řazení podle roku od nejstaršího:", search(animeData, { sort: { by: "year", order: "asc" }, listing: { limit: 3 } }).data.map(anime => anime.id));
+console.debug("čekám: [18, 25, 48]");
 
-console.log("bez zadání limitu se vrátí:", search(animeData).data.length);
-console.log("čekám: [10]");
+console.debug("bez zadání limitu se vrátí:", search(animeData).data.length);
+console.debug("čekám: [10]");
 
-console.log("cache (stejný filter podruhé):", search(animeData, { filter: { status: "dropped" } }).total);
-console.log("čekám: [5] (a nad tím hláška 'cache: použit uložený výsledek')");
+console.debug("cache (stejný filter podruhé):", search(animeData, { filter: { status: "dropped" } }).total);
+console.debug("čekám: [5] (a nad tím hláška 'cache: použit uložený výsledek')");
 
-console.log(summarize(animeData));
-console.log(summarize(animeData, { filter: { status: "dropped" } }));
+console.debug(summarize(animeData));
+console.debug(summarize(animeData, { filter: { status: "dropped" } }));
 
 export { sanitize, search, summarize };

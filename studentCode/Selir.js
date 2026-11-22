@@ -168,7 +168,7 @@ if (sort.order !== "asc") found.reverse();
   const limit = listing.limit > 0 ? listing.limit : 10;
   const start = (page - 1) * limit;
 
-  console.log("search: nalezeno " + found.length + ", stránka " + page);
+  console.debug("search: nalezeno " + found.length + ", stránka " + page);
 
   return {
     data: found.slice(start, start + limit),
@@ -229,36 +229,36 @@ function summarize(list, query = {}) {
 
 const animeList = sanitize(rawAnimeData);
 
-console.log(search(animeList, { filter: { status: ["dropped", "watching"] } }));
-console.log(search(animeList, { filter: { genres: { type: "AND", values: ["Action", "Fantasy"] } } }));
-console.log(search(animeList, { filter: { score: { min: 8.5 }, episodes: { max: 50 } }, sort: { by: "score", order: "desc" }, listing: { limit: 5, page: 2 } }));
+console.debug(search(animeList, { filter: { status: ["dropped", "watching"] } }));
+console.debug(search(animeList, { filter: { genres: { type: "AND", values: ["Action", "Fantasy"] } } }));
+console.debug(search(animeList, { filter: { score: { min: 8.5 }, episodes: { max: 50 } }, sort: { by: "score", order: "desc" }, listing: { limit: 5, page: 2 } }));
 
-console.log(summarize(animeList));
-console.log(summarize(animeList, { filter: { genres: "Racing" } }));
+console.debug(summarize(animeList));
+console.debug(summarize(animeList, { filter: { genres: "Racing" } }));
 
-console.log("status watching:", search(animeList, { filter: { status: "watching" }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [3, 10, 13, 32, 45, 46]");
+console.debug("status watching:", search(animeList, { filter: { status: "watching" }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [3, 10, 13, 32, 45, 46]");
 
-console.log("score min 9.0:", search(animeList, { filter: { score: { min: 9.0 } }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [1, 8, 14, 15, 30]");
+console.debug("score min 9.0:", search(animeList, { filter: { score: { min: 9.0 } }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [1, 8, 14, 15, 30]");
 
-console.log("completed + rok 2022:", search(animeList, { filter: { status: "completed", year: 2022 }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [6, 28, 29]");
+console.debug("completed + rok 2022:", search(animeList, { filter: { status: "completed", year: 2022 }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [6, 28, 29]");
 
-console.log("žánr Racing:", search(animeList, { filter: { genres: "Racing" }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [35, 36, 37]");
+console.debug("žánr Racing:", search(animeList, { filter: { genres: "Racing" }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [35, 36, 37]");
 
-console.log("status watching nebo dropped:", search(animeList, { filter: { status: ["watching", "dropped"] }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [3, 5, 10, 12, 13, 32, 34, 37, 43, 45, 46]");
+console.debug("status watching nebo dropped:", search(animeList, { filter: { status: ["watching", "dropped"] }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [3, 5, 10, 12, 13, 32, 34, 37, 43, 45, 46]");
 
-console.log("žánry Action AND Fantasy:", search(animeList, { filter: { genres: { type: "AND", values: ["Action", "Fantasy"] } }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [1, 14, 25, 31, 38, 42, 46, 48]");
+console.debug("žánry Action AND Fantasy:", search(animeList, { filter: { genres: { type: "AND", values: ["Action", "Fantasy"] } }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [1, 14, 25, 31, 38, 42, 46, 48]");
 
-console.log("žánry Mecha OR Racing:", search(animeList, { filter: { genres: { type: "OR", values: ["Mecha", "Racing"] } }, listing: { limit: 100 } }).data.map(anime => anime.id));
-console.log("čekám: [16, 18, 35, 36, 37]");
+console.debug("žánry Mecha OR Racing:", search(animeList, { filter: { genres: { type: "OR", values: ["Mecha", "Racing"] } }, listing: { limit: 100 } }).data.map(anime => anime.id));
+console.debug("čekám: [16, 18, 35, 36, 37]");
 
-console.log(summarize(animeList));
-console.log(summarize(animeList, { filter: { genres: "Racing" } }));
+console.debug(summarize(animeList));
+console.debug(summarize(animeList, { filter: { genres: "Racing" } }));
 
 
 export { sanitize, search, summarize };

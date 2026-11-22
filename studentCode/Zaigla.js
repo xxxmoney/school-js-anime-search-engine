@@ -86,7 +86,7 @@ if (sort.by === "title") order = first.localeCompare(second);
   const limit = listing.limit || total || 1;
   const start = (page - 1) * limit;
   const data = results.slice(start, start + limit);
-  console.log("Nalezeno", total);
+  console.debug("Nalezeno", total);
   return { data, total, page, limit, totalPages: Math.ceil(total / limit) };
 }
 
@@ -170,8 +170,8 @@ const rawAnimeData = [
 
 const animeList = sanitize(rawAnimeData);
 const watching = search(animeList, { filter: { status: "watching" } });
-console.log(watching.data.map(anime => anime.id)); // [3, 10, 13, 32, 45, 46]
-console.log(summarize(animeList, { filter: { genres: "Racing" } }));
+console.debug(watching.data.map(anime => anime.id)); // [3, 10, 13, 32, 45, 46]
+console.debug(summarize(animeList, { filter: { genres: "Racing" } }));
 
 
 export { sanitize, search, summarize };

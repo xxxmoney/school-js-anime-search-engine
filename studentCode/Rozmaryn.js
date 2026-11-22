@@ -243,8 +243,8 @@ function summarize(list, query = {}) {
     return stats;
 }
 
-console.log(search(animeList, query));
-console.log(summarize(animeList, query));
+console.debug(search(animeList, query));
+console.debug(summarize(animeList, query));
 
 
 export { sanitize, search, summarize };

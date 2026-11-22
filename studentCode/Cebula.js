@@ -244,6 +244,6 @@ const filtered = search(clean, {
         genres: { type: "OR", values: ["Mecha", "Racing"] }
     }
 });
-console.log(filtered)
+console.debug(filtered)
 
 export { sanitize, search, summarize };

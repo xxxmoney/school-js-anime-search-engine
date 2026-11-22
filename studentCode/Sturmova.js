@@ -98,7 +98,7 @@ const searchCache = {};
 function search(list, query = {}) {
 
     // log search
-    console.log("Search started:", query);
+    console.debug("Search started:", query);
 
     // check cache
     const cacheKey = JSON.stringify(query);
@@ -253,46 +253,46 @@ function summarize(list, query = {}) {
 
 
 
-console.log("TEST 1 - watching");
-console.log(search(cleanAnimeData, {
+console.debug("TEST 1 - watching");
+console.debug(search(cleanAnimeData, {
     filter: { status: "watching" },
     limit: 50
 }).data.map(anime => anime.id));
 
-console.log("TEST 2 - score min 9");
-console.log(search(cleanAnimeData, {
+console.debug("TEST 2 - score min 9");
+console.debug(search(cleanAnimeData, {
     filter: { score: { min: 9.0 } },
     limit: 50
 }).data.map(anime => anime.id));
 
-console.log("TEST 3 - completed in 2022");
-console.log(search(cleanAnimeData, {
+console.debug("TEST 3 - completed in 2022");
+console.debug(search(cleanAnimeData, {
     filter: { status: "completed", year: 2022 },
     limit: 50
 }).data.map(anime => anime.id));
 
-console.log("TEST 4 - Racing");
-console.log(search(cleanAnimeData, {
+console.debug("TEST 4 - Racing");
+console.debug(search(cleanAnimeData, {
     filter: { genres: "Racing" },
     limit: 50
 }).data.map(anime => anime.id));
 
-console.log("TEST 5 - watching or dropped");
-console.log(search(cleanAnimeData, {
+console.debug("TEST 5 - watching or dropped");
+console.debug(search(cleanAnimeData, {
     filter: { status: ["watching", "dropped"] },
     limit: 50
 }).data.map(anime => anime.id));
 
-console.log("TEST 6 - Action AND Fantasy");
-console.log(search(cleanAnimeData, {
+console.debug("TEST 6 - Action AND Fantasy");
+console.debug(search(cleanAnimeData, {
     filter: {
         genres: { type: "AND", values: ["Action", "Fantasy"] }
     },
     limit: 50
 }).data.map(anime => anime.id));
 
-console.log("TEST 7 - Mecha OR Racing");
-console.log(search(cleanAnimeData, {
+console.debug("TEST 7 - Mecha OR Racing");
+console.debug(search(cleanAnimeData, {
     filter: {
         genres: { type: "OR", values: ["Mecha", "Racing"] }
     },

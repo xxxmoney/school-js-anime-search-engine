@@ -288,11 +288,11 @@ function summarize(list, query = {}) {
 
 const animeList = sanitize(rawAnimeData);
 
-console.log("1) title obsahuje naruto:");
-console.log(search(animeList, { filter: { title: "naruto" } }));
+console.debug("1) title obsahuje naruto:");
+console.debug(search(animeList, { filter: { title: "naruto" } }));
 
-console.log("2) status completed/watching + žánry Action AND Fantasy, řazení podle score:");
-console.log(search(animeList, {
+console.debug("2) status completed/watching + žánry Action AND Fantasy, řazení podle score:");
+console.debug(search(animeList, {
   filter: {
     status: ["completed", "watching"],
     genres: { type: "AND", values: ["Action", "Fantasy"] }
@@ -301,17 +301,17 @@ console.log(search(animeList, {
   listing: { limit: 3, page: 2 }
 }));
 
-console.log("3) score 8 až 9, max 20 epizod:");
-console.log(search(animeList, {
+console.debug("3) score 8 až 9, max 20 epizod:");
+console.debug(search(animeList, {
   filter: { score: { min: 8, max: 9 }, episodes: { max: 20 } },
   sort: { by: "year", order: "asc" },
   listing: { limit: 5 }
 }));
 
-console.log("4) summarize všechno:");
-console.log(summarize(animeList));
+console.debug("4) summarize všechno:");
+console.debug(summarize(animeList));
 
-console.log("5) summarize dokončená:");
-console.log(summarize(animeList, { filter: { status: "completed" } }));
+console.debug("5) summarize dokončená:");
+console.debug(summarize(animeList, { filter: { status: "completed" } }));
 
 export { sanitize, search, summarize };
