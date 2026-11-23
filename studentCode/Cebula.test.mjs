@@ -1,6 +1,7 @@
 import { testCase, testSummary } from "../src/tests/utils.mjs";
 import { data as rawData } from "../src/data.mjs";
 import { sanitize, search, summarize } from "./Cebula.js";
+import {mapIds} from "./_helper.mjs";
 
 console.debug = () => {};
 console.log("=== [Cebula.test.mjs] ===");
@@ -18,10 +19,6 @@ const smallList = [
     { id: 31, title: "Solo Leveling", episodes: 12, score: 8.28, status: "completed", genres: ["Action", "Fantasy"], year: 2024 },
 ];
 
-function mapIds(list) {
-    return list.map(item => item.id).toSorted((a, b) => a - b);
-}
-
 testCase("[PASS] Substring & case-insensitive title",
     () => mapIds(search(sanitized, { filter: { title: "naruto" } }).data),
     [9, 10]
@@ -31,11 +28,11 @@ testCase("[PASS] Complex genres AND",
     [1, 14, 25, 31, 38, 42, 46, 48]
 );
 testCase("[GIMME 1] Sort by number (score desc, top 3)",
-    () => search(sanitized, { sort: { by: "score", order: "desc" }, listing: { limit: 3, page: 1 } }).data.map(a => a.id),
+    () => mapIds(search(sanitized, { sort: { by: "score", order: "desc" }, listing: { limit: 3, page: 1 } }).data),
     [30, 8, 15]
 );
 testCase("[GIMME 2 - BUG] Sort by string (title asc) — fails because string - string is NaN",
-    () => search(smallList, { sort: { by: "title", order: "asc" } }).data.map(a => a.id),
+    () => mapIds(search(smallList, { sort: { by: "title", order: "asc" } }).data),
     [27, 29, 28, 30, 25, 31, 24, 26]
 );
 testCase("[MINOR BUG] Pagination total should be total matched (8), not page size (2)",

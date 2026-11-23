@@ -1,6 +1,7 @@
 import { testCase, testSummary } from "../src/tests/utils.mjs";
 import { data as rawData } from "../src/data.mjs";
 import { sanitize, search, summarize } from "./Zaigla.js";
+import {mapIds} from "./_helper.mjs";
 
 console.debug = () => {};
 console.log("=== [Zaigla.test.mjs] ===");
@@ -18,10 +19,6 @@ const smallList = [
     { id: 31, title: "Solo Leveling", episodes: 12, score: 8.28, status: "completed", genres: ["Action", "Fantasy"], year: 2024 },
 ];
 
-function mapIds(list) {
-    return list.map(item => item.id).toSorted((a, b) => a - b);
-}
-
 testCase("[PASS] Title substring & case-insensitive",
     () => mapIds(search(smallList, { filter: { title: "s" } }).data),
     [24, 25, 27, 28, 30, 31]
@@ -35,10 +32,10 @@ testCase("[BUG 1] sanitize uses .map() without .filter() — Corrupted Entry (ID
     false
 );
 testCase("[BUG 2] Sort by string field other than title (e.g. status) doesn't work",
-    () => search([
+    () => mapIds(search([
         { id: 1, title: "A", status: "watching", score: 8, episodes: 1, genres: [], year: 2020 },
         { id: 2, title: "B", status: "completed", score: 8, episodes: 1, genres: [], year: 2020 }
-    ], { sort: { by: "status", order: "asc" } }).data.map(a => a.id),
+    ], { sort: { by: "status", order: "asc" } }).data),
     [2, 1]
 );
 

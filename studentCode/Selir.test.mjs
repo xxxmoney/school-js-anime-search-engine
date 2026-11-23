@@ -1,6 +1,7 @@
 import { testCase, testSummary } from "../src/tests/utils.mjs";
 import { data as rawData } from "../src/data.mjs";
 import { sanitize, search, summarize } from "./Selir.js";
+import {mapIds} from "./_helper.mjs";
 
 console.debug = () => {};
 console.log("=== [Selir.test.mjs] ===");
@@ -18,10 +19,6 @@ const smallList = [
     { id: 31, title: "Solo Leveling", episodes: 12, score: 8.28, status: "completed", genres: ["Action", "Fantasy"], year: 2024 },
 ];
 
-function mapIds(list) {
-    return map(item => item.id).toSorted((a, b) => a - b);
-}
-
 testCase("[PASS] Genres AND",
     () => mapIds(search(sanitized, { filter: { genres: { type: "AND", values: ["Action", "Fantasy"] } }, listing: { limit: 50 } }).data),
     [1, 14, 25, 31, 38, 42, 46, 48]
@@ -35,7 +32,7 @@ testCase("[BUG 2] Number substring trap: { episodes: 1 } matches 10, 12, 28?",
     [24, 25, 26, 27]
 );
 testCase("[BUG 3] Sort without specifying order defaults to DESC instead of ASC",
-    () => search(smallList, { sort: { by: "id" } }).data.map(a => a.id),
+    () => mapIds(search(smallList, { sort: { by: "id" } }).data),
     [24, 25, 26, 27, 28, 29, 30, 31]
 );
 

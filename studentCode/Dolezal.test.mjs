@@ -1,6 +1,7 @@
 import { testCase, testSummary } from "../src/tests/utils.mjs";
 import { data as rawData } from "../src/data.mjs";
 import { sanitize, search, summarize } from "./Dolezal.js";
+import {mapIds} from "./_helper.mjs";
 
 console.debug = () => {};
 console.log("=== [Dolezal.test.mjs] ===");
@@ -17,10 +18,6 @@ const smallList = [
     { id: 30, title: "Frieren: Beyond Journey's End", episodes: 28, score: 9.32, status: "completed", genres: ["Adventure", "Drama", "Fantasy"], year: 2023 },
     { id: 31, title: "Solo Leveling", episodes: 12, score: 8.28, status: "completed", genres: ["Action", "Fantasy"], year: 2024 },
 ];
-
-function mapIds(list) {
-    return map(item => item.id).toSorted((a, b) => a - b);
-}
 
 testCase("[PASS] Title substring { title: 's' }",
     () => mapIds(search(smallList, { filter: { title: "s" } }).data),
