@@ -19,7 +19,7 @@ const smallList = [
 ];
 
 function mapIds(list) {
-    return (list || []).map(item => item.id).toSorted((a, b) => a - b);
+    return map(item => item.id).toSorted((a, b) => a - b);
 }
 
 testCase("[PASS] Title substring { title: 's' }",
