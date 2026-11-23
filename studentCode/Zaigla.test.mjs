@@ -35,7 +35,7 @@ testCase("[BUG 2] Sort by string field other than title (e.g. status) doesn't wo
     () => mapIds(search([
         { id: 1, title: "A", status: "watching", score: 8, episodes: 1, genres: [], year: 2020 },
         { id: 2, title: "B", status: "completed", score: 8, episodes: 1, genres: [], year: 2020 }
-    ], { sort: { by: "status", order: "asc" } }).data),
+    ], { sort: { by: "status", order: "asc" } }).data, false),
     [2, 1]
 );
 

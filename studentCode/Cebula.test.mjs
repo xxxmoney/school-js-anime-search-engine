@@ -28,11 +28,11 @@ testCase("[PASS] Complex genres AND",
     [1, 14, 25, 31, 38, 42, 46, 48]
 );
 testCase("[GIMME 1] Sort by number (score desc, top 3)",
-    () => mapIds(search(sanitized, { sort: { by: "score", order: "desc" }, listing: { limit: 3, page: 1 } }).data),
+    () => mapIds(search(sanitized, { sort: { by: "score", order: "desc" }, listing: { limit: 3, page: 1 } }).data, false),
     [30, 8, 15]
 );
 testCase("[GIMME 2 - BUG] Sort by string (title asc) — fails because string - string is NaN",
-    () => mapIds(search(smallList, { sort: { by: "title", order: "asc" } }).data),
+    () => mapIds(search(smallList, { sort: { by: "title", order: "asc" } }).data, false),
     [27, 29, 28, 30, 25, 31, 24, 26]
 );
 testCase("[MINOR BUG] Pagination total should be total matched (8), not page size (2)",

@@ -22,8 +22,8 @@ function mapIds(list) {
     return list.map(item => item.id).toSorted((a, b) => a - b);
 }
 
-testCase("[PASS] Manual Bubble Sort works!",
-    () => mapIds(search(smallList, { sort: { by: "score", order: "desc" }, listing: { limit: 3, page: 1 } }).data),
+testCase("[PASS] Manual Bubble Sort works",
+    () => mapIds(search(smallList, { sort: { by: "score", order: "desc" }, listing: { limit: 3, page: 1 } }).data, false),
     [30, 27, 26]
 );
 testCase("[BUG 1] sanitize does not remove Corrupted Entry (ID 50 stays in list)",

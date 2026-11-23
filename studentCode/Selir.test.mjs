@@ -32,7 +32,7 @@ testCase("[BUG 2] Number substring trap: { episodes: 1 } matches 10, 12, 28?",
     [24, 25, 26, 27]
 );
 testCase("[BUG 3] Sort without specifying order defaults to DESC instead of ASC",
-    () => mapIds(search(smallList, { sort: { by: "id" } }).data),
+    () => mapIds(search(smallList, { sort: { by: "id" } }).data, false),
     [24, 25, 26, 27, 28, 29, 30, 31]
 );
 
