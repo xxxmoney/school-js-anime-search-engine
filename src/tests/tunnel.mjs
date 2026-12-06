@@ -4,7 +4,7 @@
 //
 
 // Students dont have validation
-import { validateQuery } from "../validation.mjs";
+import { validateQuery } from "../validate.mjs";
 
 // My implementation
 import { search } from "../search.mjs";

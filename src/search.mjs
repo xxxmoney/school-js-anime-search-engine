@@ -1,7 +1,7 @@
 import {isObject, isSubstring} from "./helpers.mjs";
 import {Data, Result, Query, FilterByField} from "./types.mjs";
 /** @import { FieldValue, FieldArray, FilterNumber, FilterString } from "./types.mjs" */
-import {validateQuery} from "./validation.mjs";
+import {validateQuery} from "./validate.mjs";
 import {ValidationError} from "./errors.mjs";
 import {DEFAULT_LIMIT, DEFAULT_PAGE} from "./constants.mjs";
 
