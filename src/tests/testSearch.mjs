@@ -69,6 +69,9 @@ export function testSearch() {
         () => mapDataList(search(list, { filter: { score: { type: "OR", values: [8.93, 8.6] } }, listing: { limit: list.length }  }).data),
         [27, 28]
     );
-
+    testCase("Scores AND",
+        () => mapDataList(search(list, { filter: { score: { type: "AND", values: [8.93, 8.6] } }, listing: { limit: list.length }  }).data),
+        []
+    );
 }
 
