@@ -65,6 +65,10 @@ export function testSearch() {
         () => mapDataList(search(list, { filter: { genres: { type: "OR", values: ["action", "fantasy"] } }, listing: { limit: list.length }  }).data),
         [25, 28, 30, 31]
     );
+    testCase("Scores OR",
+        () => mapDataList(search(list, { filter: { score: { type: "OR", values: [8.93, 8.6] } }, listing: { limit: list.length }  }).data),
+        [27, 28]
+    );
 
 }
 

@@ -129,7 +129,7 @@ function satisfiesField(item, fieldName, filterByField) {
     console.debug(`Filtering field '${fieldName}' with filter: '${JSON.stringify(filterByField)}'`);
 
     if (!Array.isArray(fieldValue)) {
-        return satisfiesFilterSimple(fieldValue, fieldFilter) && satisfiesFilterList(fieldValue, fieldFilter);
+        return satisfiesFilterComplex([fieldValue], fieldFilter) && satisfiesFilterSimple(fieldValue, fieldFilter) && satisfiesFilterList(fieldValue, fieldFilter);
     }
 
     return satisfiesFilterComplex(fieldValue, fieldFilter) &&
